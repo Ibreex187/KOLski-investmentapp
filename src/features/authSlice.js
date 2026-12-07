@@ -4,6 +4,7 @@ import api, {
   API_ENDPOINTS,
   COOKIE_NAME,
   getApiErrorMessage,
+  getApiFieldErrors,
   persistAuthSession,
   clearStoredAuthSession,
   getStoredRefreshToken,
@@ -265,7 +266,11 @@ export const registerUser = createAsyncThunk(
         ...session,
       };
     } catch (err) {
-      return rejectWithValue(getApiErrorMessage(err) || 'Registration failed');
+      // The payload stays a plain message (shown as a toast); the per-field errors ride
+      // along in meta so the form can mark the fields the server rejected.
+      return rejectWithValue(getApiErrorMessage(err) || 'Registration failed', {
+        fieldErrors: getApiFieldErrors(err),
+      });
     }
   }
 );

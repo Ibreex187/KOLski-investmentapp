@@ -10,9 +10,14 @@ import { registerUser, clearError } from '../../features/authSlice';
 import AuthShell from '../../components/common/AuthShell';
 import InlineLoader from '../../components/common/InlineLoader';
 
+const USERNAME_PATTERN = /^[A-Za-z0-9]{3,20}$/;
+const USERNAME_RULE = 'Use 3-20 letters or numbers only';
+const FORM_FIELDS = ['name', 'username', 'email', 'password'];
+
 const schema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters'),
-  username: z.string().trim().min(3, 'Username must be at least 3 characters'),
+  // Must match the server's rule (express-validator isAlphanumeric + length 3-20).
+  username: z.string().trim().regex(USERNAME_PATTERN, USERNAME_RULE),
   email: z.string().trim().email('Enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
   confirmPassword: z.string().min(1, 'Please confirm your password'),
@@ -44,6 +49,7 @@ export default function Register() {
     register,
     handleSubmit,
     watch,
+    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema),
@@ -69,7 +75,7 @@ export default function Register() {
     dispatch(clearError());
     setSubmitting(true);
     try {
-      await dispatch(
+      const result = await dispatch(
         registerUser({
           name: name.trim(),
           username: username.trim().toLowerCase(),
@@ -77,6 +83,15 @@ export default function Register() {
           password,
         })
       );
+
+      if (registerUser.rejected.match(result)) {
+        const marked = new Set();
+        (result.meta.fieldErrors || []).forEach(({ field, message }) => {
+          if (!FORM_FIELDS.includes(field) || marked.has(field)) return;
+          marked.add(field);
+          setError(field, { type: 'server', message }, { shouldFocus: marked.size === 1 });
+        });
+      }
     } finally {
       setSubmitting(false);
     }
@@ -124,7 +139,7 @@ export default function Register() {
             />
           </div>
           {!errors.username ? (
-            <p className="auth-helper-text">Use a simple name people can recognize inside your workspace.</p>
+            <p className="auth-helper-text">{USERNAME_RULE}.</p>
           ) : null}
           {errors.username && <p className="error-text">{errors.username.message}</p>}
         </div>

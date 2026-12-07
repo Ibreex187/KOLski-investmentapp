@@ -87,7 +87,17 @@ const toSafeString = (value) => {
   return 'Something went wrong. Please try again.';
 };
 
+// Field-level errors from the server ({ errors: [{ field, message }] }), e.g. validation
+// failures or a taken username/email. Entries without a string message are dropped.
+const getApiFieldErrors = (error) => {
+  const list = error?.response?.data?.errors;
+  if (!Array.isArray(list)) return [];
+  return list.filter((item) => item && typeof item.message === 'string' && item.message.trim());
+};
+
 const getApiErrorMessage = (error) => {
+  const specificMessages = [...new Set(getApiFieldErrors(error).map((item) => item.message.trim()))];
+  if (specificMessages.length) return specificMessages.join('. ');
   if (error.response?.data?.message) return toSafeString(error.response.data.message);
   if (error.response?.data?.error) return toSafeString(error.response.data.error);
   if (error.code === 'ECONNABORTED') return 'Request timed out. Please try again.';
@@ -155,6 +165,7 @@ export {
   REFRESH_COOKIE_NAME,
   COOKIE_OPTIONS,
   getApiErrorMessage,
+  getApiFieldErrors,
   persistAuthSession,
   clearStoredAuthSession,
   getStoredRefreshToken,
