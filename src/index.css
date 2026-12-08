@@ -1105,7 +1105,7 @@ body {
     box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.35);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(125, 211, 252, 0);
+    box-shadow: 0 0 0 4px rgba(125, 211, 252, 0);
   }
   100% {
     box-shadow: 0 0 0 0 rgba(125, 211, 252, 0);
@@ -1221,10 +1221,10 @@ body {
   gap: 0.75rem;
 }
 
-.hero-badge-card__head span,
-.stat-block__top span,
-.hero-badge-card span,
-.stat-block span {
+/* Only the label span: a broader "span" selector also restyled the status pill inside the
+   card (display: block), which stacked its dot on top of the text. */
+.hero-badge-card__head > span:first-child,
+.stat-block__top > span:first-child {
   display: block;
   color: #94a3b8;
   font-size: 0.78rem;
@@ -1269,6 +1269,7 @@ body {
 }
 
 .status-indicator__dot {
+  flex: 0 0 auto;
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
