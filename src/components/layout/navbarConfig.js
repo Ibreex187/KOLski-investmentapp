@@ -38,6 +38,8 @@ export const adminNavItems = [
   { to: '/admin', label: 'Admin', icon: Shield },
   { to: '/admin/users', label: 'Users', icon: User },
   { to: '/admin/alerts', label: 'Moderation', icon: BellRing },
+  { to: '/admin/deposits', label: 'Deposits review', icon: Landmark },
+  { to: '/admin/withdrawals', label: 'Withdrawals review', icon: ArrowUpCircle },
   { to: '/admin/transactions', label: 'Oversight', icon: History },
   { to: '/admin/security', label: 'Security', icon: Lock },
   { to: '/admin/docs', label: 'API Docs', icon: Search },

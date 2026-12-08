@@ -66,7 +66,8 @@ export default function AdminTransactions({ isLoading = false }) {
       {
         label: 'Pending',
         value: payload.pending || 0,
-        note: 'Awaiting completion',
+        note: 'Open the review queue →',
+        to: '/admin/deposits',
       },
       {
         label: 'Failed',
@@ -139,12 +140,14 @@ export default function AdminTransactions({ isLoading = false }) {
         <SectionPanel
           kicker="Related"
           title="Admin shortcuts"
-          description="Move into user review or alert moderation from the oversight workspace."
+          description="Review pending funding requests, or move into user review or alert moderation."
           status={{ label: 'Admin tools', tone: 'info' }}
         >
           <PanelActionBar
             actions={[
-              { key: 'users', label: 'Open users', to: '/admin/users' },
+              { key: 'deposits', label: 'Deposits review', to: '/admin/deposits' },
+              { key: 'withdrawals', label: 'Withdrawals review', to: '/admin/withdrawals' },
+              { key: 'users', label: 'Open users', to: '/admin/users', variant: 'secondary' },
               {
                 key: 'alerts',
                 label: 'Open alerts',

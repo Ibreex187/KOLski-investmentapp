@@ -53,6 +53,12 @@ const API_ENDPOINTS = {
     users: '/admin/users',
     alerts: '/admin/alerts',
     transactions: '/admin/transactions',
+    deposits: '/admin/deposits',
+    approveDeposit: (id) => `/admin/deposits/${id}/approve`,
+    rejectDeposit: (id) => `/admin/deposits/${id}/reject`,
+    withdrawals: '/admin/withdrawals',
+    approveWithdrawal: (id) => `/admin/withdrawals/${id}/approve`,
+    rejectWithdrawal: (id) => `/admin/withdrawals/${id}/reject`,
   },
   deposits: {
     manual: '/deposits/manual',

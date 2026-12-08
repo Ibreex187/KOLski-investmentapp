@@ -2999,3 +2999,155 @@ body {
     flex-direction: column;
   }
 }
+/* Admin review queue (/admin/deposits, /admin/withdrawals) */
+.admin-review-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-review-tabs .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.summary-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.summary-card-link:hover,
+.summary-card-link:focus-visible {
+  color: inherit;
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.admin-review-table .manual-deposits-table__head,
+.admin-review-table .manual-deposits-table__row {
+  grid-template-columns:
+    minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr)
+    minmax(0, 1fr) minmax(120px, 0.9fr) auto;
+}
+
+.admin-review-requester {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: start;
+}
+
+.admin-review-requester small,
+.admin-review-reason {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-review-reason {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.admin-review-note {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.admin-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.admin-review-actions .mini-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
+}
+
+.admin-review-warning {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--radius-sm);
+  background: rgba(120, 53, 15, 0.22);
+  color: #fde68a;
+}
+
+.review-dialog {
+  width: min(520px, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(12, 18, 30, 0.98));
+  color: #f8f9fa;
+  box-shadow: var(--shadow-xl);
+}
+
+.review-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.7);
+}
+
+.review-dialog__form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.4rem;
+}
+
+.review-dialog__form h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.review-dialog__summary,
+.review-dialog__note {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.review-dialog__summary span,
+.review-dialog__note {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.review-dialog__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.review-dialog__field > span {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.review-dialog__field small {
+  color: #94a3b8;
+  font-size: 0.78rem;
+}
+
+.review-dialog__field .form-control[aria-invalid='true'] {
+  border-color: rgba(220, 53, 69, 0.7) !important;
+}
+
+.review-dialog__field .form-control[aria-invalid='true'] + small {
+  color: #fca5a5;
+}
+
+.review-dialog .panel-actions .panel-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .admin-review-table .manual-deposits-table__row {
+    grid-template-columns: 1fr;
+  }
+}

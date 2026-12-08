@@ -31,6 +31,7 @@ const AdminOverview = lazy(() => import('./pages/AdminOverview'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminAlerts = lazy(() => import('./pages/AdminAlerts'));
 const AdminTransactions = lazy(() => import('./pages/AdminTransactions'));
+const AdminFundingReview = lazy(() => import('./pages/AdminFundingReview'));
 const SecurityStatus = lazy(() => import('./pages/SecurityStatus'));
 const ApiDocs = lazy(() => import('./pages/ApiDocs'));
 const Unauthorized = lazy(() => import('./pages/Unauthorized'));
@@ -82,6 +83,8 @@ function App() {
                 <Route path="admin/users" element={<AdminUsers />} />
                 <Route path="admin/alerts" element={<AdminAlerts />} />
                 <Route path="admin/transactions" element={<AdminTransactions />} />
+                <Route path="admin/deposits" element={<AdminFundingReview key="deposits" kind="deposits" />} />
+                <Route path="admin/withdrawals" element={<AdminFundingReview key="withdrawals" kind="withdrawals" />} />
                 <Route path="admin/security" element={<SecurityStatus />} />
                 <Route path="admin/docs" element={<ApiDocs />} />
               </Route>
