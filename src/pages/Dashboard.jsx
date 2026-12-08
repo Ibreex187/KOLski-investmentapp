@@ -111,7 +111,7 @@ export default function Dashboard({ isLoading = false }) {
       <PageHero
         kicker="Command Center"
         title="Investment Dashboard"
-        description="Monitor live portfolio health, alerts, and recommendations from one premium workspace."
+        description="Your portfolio value, cash, returns, price alerts and suggestions on one page."
         badge={{
           label: 'Diversification',
           value: risk.diversification_score || 0,

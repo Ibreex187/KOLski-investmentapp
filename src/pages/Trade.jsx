@@ -342,7 +342,7 @@ export default function Trade({ isLoading = false }) {
       <PageHero
         kicker={tradeContent.hero.kicker}
         title="Trade and funding center"
-        description="Place buy or sell orders and move cash in or out from one live workspace."
+        description="Buy and sell stocks at market prices, or request a deposit or withdrawal of virtual cash."
         compact
         badge={{
           label: 'Available cash',

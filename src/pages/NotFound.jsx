@@ -11,7 +11,7 @@ export default function NotFound() {
         <div className="utility-copy">
           <span className="page-kicker">404</span>
           <h1>Page not found</h1>
-          <p>The route you opened does not exist or may have been moved to a different workspace section.</p>
+          <p>This page does not exist. Check the address, or use the links below.</p>
         </div>
 
         <div className="panel-actions utility-actions">

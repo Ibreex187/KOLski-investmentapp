@@ -35,7 +35,7 @@ export default function ApiDocs() {
       <PageHero
         kicker="Internal"
         title="Platform reference guide"
-        description="Quick internal reference for the connected platform features used throughout the KOLski workspace."
+        description="Internal reference for the API features this app uses."
         compact
         badge={{
           label: 'Base URL',
@@ -51,7 +51,7 @@ export default function ApiDocs() {
           kicker="Coverage"
           title="Connected feature groups"
           description="This is an internal admin summary of the major feature groups already wired in the client."
-          status={{ label: 'Workspace map', tone: 'info', live: true }}
+          status={{ label: 'Feature groups', tone: 'info', live: true }}
           className="feature-panel--large"
         >
           <StatusList items={endpointItems} />

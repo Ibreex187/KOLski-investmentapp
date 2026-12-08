@@ -2,7 +2,7 @@ export const dashboardHero = {
   kicker: 'Command Center',
   title: 'Investment Dashboard',
   description:
-    'Monitor your portfolio health, performance momentum, and market opportunities in one premium workspace.',
+    'Your portfolio value, returns and price alerts on one page.',
   badge: {
     label: 'AI confidence',
     value: 92,
@@ -79,7 +79,7 @@ export const portfolioContent = {
   hero: {
     kicker: 'Allocation',
     title: 'Portfolio Overview',
-    description: 'Track your holdings, asset mix, and diversification with a cleaner premium layout.',
+    description: 'Your holdings and how your portfolio is split between them.',
   },
   table: {
     title: 'Top holdings',
@@ -113,7 +113,7 @@ export const historyContent = {
   hero: {
     kicker: 'Activity',
     title: 'Transaction History',
-    description: 'Review trades and account actions in a clean premium ledger view.',
+    description: 'Your past trades and account activity.',
   },
   table: {
     title: 'Recent activity',
@@ -135,7 +135,7 @@ export const tradeContent = {
     title: 'Quick trade insight',
     status: { label: 'Live', tone: 'warning', live: true },
     description:
-      'Review your trade readiness, active market bias, and execution context in a cleaner decision-focused panel.',
+      'Your holdings and recent funding requests, next to the order form.',
   },
   checklist: [
     { text: 'Momentum remains favorable for selected high-conviction setups.', status: { label: 'Active', tone: 'positive' } },
@@ -148,7 +148,7 @@ export const accountContent = {
   hero: {
     kicker: 'Profile',
     title: 'Account Center',
-    description: 'Review your account identity, verification health, and access settings in one secure workspace.',
+    description: 'Your profile details and email verification status.',
   },
   checklist: [
     { text: 'Keep your email verified to unlock the full sign-in flow.', status: { label: 'Recommended', tone: 'info' } },
