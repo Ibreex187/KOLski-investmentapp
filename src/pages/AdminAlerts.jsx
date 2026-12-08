@@ -36,8 +36,8 @@ export default function AdminAlerts({ isLoading = false }) {
   const moderationItems = useMemo(
     () => [
       {
-        text: `${payload.active || 0} active alert rule${payload.active === 1 ? '' : 's'} are currently monitoring prices.`,
-        status: { label: 'Active', tone: 'positive', live: true },
+        text: `${payload.active || 0} active alert rule${payload.active === 1 ? '' : 's'}, checked on the scheduled alert runs.`,
+        status: { label: 'Active', tone: 'positive' },
       },
       {
         text: `${payload.triggered || 0} alert${payload.triggered === 1 ? '' : 's'} have already triggered and may need review.`,

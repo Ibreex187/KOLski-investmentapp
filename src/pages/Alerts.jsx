@@ -1,15 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
-import { BellRing, PlusCircle, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import ErrorState from '../components/common/ErrorState';
 import PageSkeleton from '../components/common/PageSkeleton';
-import DataTable from '../components/dashboard/DataTable';
+import FilterPillGroup from '../components/dashboard/FilterPillGroup';
 import PageHero from '../components/dashboard/PageHero';
-import SectionPanel from '../components/dashboard/SectionPanel';
-import StatusList from '../components/dashboard/StatusList';
-import SummaryStrip from '../components/dashboard/SummaryStrip';
 import PremiumPage from '../components/layout/PremiumPage';
+import { ALERT_SCHEDULE_TEXT } from '../content/alertSchedule';
+import {
+  countAlertsByStatus,
+  filterAlertsByStatus,
+  getAlertStatus,
+  getAlertStatusLabel,
+} from '../features/alertStatus';
 import {
   clearAlertAction,
   clearPortfolioError,
@@ -19,13 +23,126 @@ import {
   fetchPriceAlerts,
 } from '../features/portfolioSlice';
 import { formatCurrency, formatDate } from '../services/formatters';
-import { countAlertsByStatus, getAlertStatus } from '../features/alertStatus';
 
 const initialForm = {
   symbol: '',
   targetPrice: '',
   direction: 'above',
 };
+
+const FILTER_OPTIONS = [
+  { value: 'all', label: 'All' },
+  { value: 'active', label: 'Active' },
+  { value: 'triggered', label: 'Triggered' },
+];
+
+const EMPTY_TEXT = {
+  all: 'No alerts yet. Create one above.',
+  active: 'No active alerts.',
+  triggered: 'No triggered alerts yet.',
+};
+
+function summaryText(counts) {
+  if (!counts.total) return 'No alerts yet';
+  const parts = [`${counts.active} active`, `${counts.triggered} triggered`];
+  if (counts.disabled) parts.push(`${counts.disabled} disabled`);
+  return parts.join(' · ');
+}
+
+// One alert. On desktop its cells sit in the same grid as the header row; on small screens
+// the row becomes a card and each cell shows its own label. The labels are always in the
+// markup, so screen readers hear "Symbol AAPL" rather than a bare value.
+function AlertRow({ alert, busy, onDelete }) {
+  const [confirming, setConfirming] = useState(false);
+  const confirmRef = useRef(null);
+  const deleteRef = useRef(null);
+  const wasConfirming = useRef(false);
+  const status = getAlertStatus(alert);
+  const hasTriggerDetail = status === 'triggered' && (alert.triggeredAt || alert.triggeredPrice != null);
+
+  // Move focus into the inline confirm when it opens, and back to the delete button when it closes.
+  useEffect(() => {
+    if (confirming) confirmRef.current?.focus();
+    else if (wasConfirming.current) deleteRef.current?.focus();
+    wasConfirming.current = confirming;
+  }, [confirming]);
+
+  return (
+    <li className="alert-list__row">
+      <span className="alert-list__cell alert-list__symbol">
+        <span className="alert-list__label">Symbol </span>
+        {alert.symbol}
+      </span>
+      <span className="alert-list__cell">
+        <span className="alert-list__label">Direction </span>
+        {alert.direction === 'below' ? 'Below' : 'Above'}
+      </span>
+      <span className="alert-list__cell alert-list__number">
+        <span className="alert-list__label">Target </span>
+        {formatCurrency(alert.target_price)}
+      </span>
+      <span className="alert-list__cell alert-list__status">
+        <span className="alert-list__label">Status </span>
+        <span className={`alert-status alert-status--${status}`}>{getAlertStatusLabel(status)}</span>
+        {hasTriggerDetail ? (
+          <small className="alert-list__detail">
+            {alert.triggeredAt ? formatDate(alert.triggeredAt) : null}
+            {alert.triggeredAt && alert.triggeredPrice != null ? ' at ' : null}
+            {alert.triggeredPrice != null ? (
+              <span className="alert-list__number">{formatCurrency(alert.triggeredPrice)}</span>
+            ) : null}
+          </small>
+        ) : null}
+      </span>
+      <span className="alert-list__cell">
+        <span className="alert-list__label">Created </span>
+        {formatDate(alert.createdAt)}
+      </span>
+      <span className="alert-list__cell alert-list__actions">
+        {confirming ? (
+          <span
+            className="alert-confirm"
+            role="group"
+            aria-label={`Confirm deleting the ${alert.symbol} alert`}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setConfirming(false);
+            }}
+          >
+            <span className="alert-confirm__text">Delete?</span>
+            <button
+              ref={confirmRef}
+              type="button"
+              className="mini-action-btn mini-action-btn--danger alert-confirm__btn"
+              onClick={() => onDelete(alert._id)}
+              disabled={busy}
+            >
+              Delete
+            </button>
+            <button
+              type="button"
+              className="mini-action-btn panel-button--secondary alert-confirm__btn"
+              onClick={() => setConfirming(false)}
+            >
+              Cancel
+            </button>
+          </span>
+        ) : (
+          <button
+            ref={deleteRef}
+            type="button"
+            className="alert-icon-btn"
+            aria-label={`Delete ${alert.symbol} alert`}
+            title="Delete alert"
+            onClick={() => setConfirming(true)}
+            disabled={busy}
+          >
+            <Trash2 size={16} aria-hidden="true" />
+          </button>
+        )}
+      </span>
+    </li>
+  );
+}
 
 export default function Alerts({ isLoading = false }) {
   const dispatch = useDispatch();
@@ -39,6 +156,7 @@ export default function Alerts({ isLoading = false }) {
     error,
   } = useSelector((state) => state.portfolio);
   const [form, setForm] = useState(initialForm);
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     dispatch(fetchPriceAlerts());
@@ -57,58 +175,22 @@ export default function Alerts({ isLoading = false }) {
   useEffect(() => {
     if (!lastAlertAction) return;
 
-    toast.success(lastAlertAction.type === 'created' ? 'Price alert created.' : 'Price alert removed.');
+    toast.success(lastAlertAction.type === 'created' ? 'Price alert created.' : 'Price alert deleted.');
     dispatch(clearAlertAction());
   }, [lastAlertAction, dispatch]);
 
   const holdings = Array.isArray(overview?.holdings) ? overview.holdings : [];
-  const suggestedSymbols = [...new Set(holdings.map((item) => item.symbol).filter(Boolean))].slice(0, 5);
+  const holdingSymbols = [...new Set(holdings.map((item) => item.symbol).filter(Boolean))].slice(0, 8);
 
-  const alertCounts = useMemo(() => countAlertsByStatus(alerts), [alerts]);
-
-  const alertInsights = useMemo(() => {
-    const aboveCount = alerts.filter((item) => item.direction === 'above').length;
-    const belowCount = alerts.filter((item) => item.direction === 'below').length;
-
-    return [
-      {
-        text: `${alertCounts.active} active alert${alertCounts.active === 1 ? '' : 's'} currently configured for your account.`,
-        status: { label: alertCounts.active ? 'Monitoring' : 'No alerts', tone: alertCounts.active ? 'positive' : 'neutral' },
-      },
-      {
-        text: `${aboveCount} above-threshold and ${belowCount} below-threshold rules are live.`,
-        status: { label: 'Rule mix', tone: 'info' },
-      },
-      suggestedSymbols.length
-        ? {
-            text: `Quick symbols from your holdings: ${suggestedSymbols.join(', ')}.`,
-            status: { label: 'Suggestions', tone: 'warning' },
-          }
-        : {
-            text: 'No holdings yet—create alerts for any symbol you want to monitor.',
-            status: { label: 'Open watch', tone: 'warning' },
-          },
-    ];
-  }, [alerts, alertCounts, suggestedSymbols]);
-
-  const alertSummaryCards = useMemo(() => {
-    const aboveCount = alerts.filter((item) => item.direction === 'above').length;
-    const belowCount = alerts.filter((item) => item.direction === 'below').length;
-
-    return [
-      { label: 'Active alerts', value: alertCounts.active, note: 'Rules currently tracking prices' },
-      { label: 'Above target', value: aboveCount, note: 'Upside alert rules' },
-      { label: 'Below target', value: belowCount, note: 'Downside alert rules' },
-      { label: 'Triggered', value: alertCounts.triggered, note: 'Rules that already fired' },
-    ];
-  }, [alerts, alertCounts]);
+  const counts = useMemo(() => countAlertsByStatus(alerts), [alerts]);
+  const visibleAlerts = useMemo(() => filterAlertsByStatus(alerts, filter), [alerts, filter]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     const targetPrice = Number(form.targetPrice);
-    if (!form.symbol.trim() || targetPrice <= 0) {
-      toast.error('Enter a valid symbol and target price.');
+    if (!form.symbol.trim() || !(targetPrice > 0)) {
+      toast.error('Enter a symbol and a target price above 0.');
       return;
     }
 
@@ -137,15 +219,6 @@ export default function Alerts({ isLoading = false }) {
     }
   };
 
-  const alertRows = alerts.map((item) => ({
-    id: item._id,
-    symbol: item.symbol,
-    target: formatCurrency(item.target_price),
-    direction: item.direction,
-    status: getAlertStatus(item),
-    created: formatDate(item.createdAt),
-  }));
-
   const handleRetry = () => {
     dispatch(clearPortfolioError());
     dispatch(fetchPriceAlerts());
@@ -170,168 +243,120 @@ export default function Alerts({ isLoading = false }) {
   return (
     <PremiumPage>
       <PageHero
-        kicker="Alerts"
-        title="Price alert center"
-        description="Create, monitor, and remove threshold alerts with real-time updates."
+        title="Price alerts"
+        description={`Get an email when a stock crosses your target price. ${ALERT_SCHEDULE_TEXT}`}
         compact
-        badge={{
-          label: 'Active alerts',
-          value: alertCounts.active,
-          suffix: '',
-          caption: 'live tracking',
-          status: { label: 'Live rules', tone: 'info', live: true },
-        }}
       />
 
-      <SummaryStrip items={alertSummaryCards} />
+      <p className="alert-summary" aria-live="polite">{summaryText(counts)}</p>
 
-      <div className="content-grid">
-        <SectionPanel
-          kicker="Create"
-          title="New price alert"
-          description="Submit a symbol, a target price, and a direction to create a live price threshold rule."
-          status={{ label: 'Ready to create', tone: 'positive', live: true }}
-          className="feature-panel--large trade-panel trade-panel--primary"
-        >
-          <form className="trade-ticket trade-ticket--buy" onSubmit={handleSubmit}>
-            <div className="trade-ticket__top">
-              <div>
-                <h3>Create alert rule</h3>
-                <p>Choose whether you want to be notified when a symbol moves above or below your target.</p>
-              </div>
-              <span className="status-indicator status-indicator--positive">
-                <BellRing size={14} />
-                <span>Live tracking</span>
-              </span>
-            </div>
+      <section className="premium-card-block alert-card" aria-labelledby="new-alert-title">
+        <h2 id="new-alert-title" className="alert-card__title">New alert</h2>
 
-            <div className="trade-field-grid">
-              <label>
-                <span>Symbol</span>
-                <input
-                  className="form-control"
-                  value={form.symbol}
-                  onChange={(event) =>
-                    setForm((current) => ({ ...current, symbol: event.target.value.toUpperCase() }))
-                  }
-                  placeholder="AAPL"
-                />
-              </label>
-
-              <label>
-                <span>Target price</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  className="form-control"
-                  value={form.targetPrice}
-                  onChange={(event) =>
-                    setForm((current) => ({ ...current, targetPrice: event.target.value }))
-                  }
-                  placeholder="250"
-                />
-              </label>
-
-              <label className="trade-field-grid__full">
-                <span>Direction</span>
-                <select
-                  className="form-control"
-                  value={form.direction}
-                  onChange={(event) =>
-                    setForm((current) => ({ ...current, direction: event.target.value }))
-                  }
-                >
-                  <option value="above">Alert when price moves above target</option>
-                  <option value="below">Alert when price moves below target</option>
-                </select>
-              </label>
-            </div>
-
-            {suggestedSymbols.length ? (
-              <div className="panel-actions">
-                {suggestedSymbols.map((symbol) => (
-                  <button
-                    key={symbol}
-                    type="button"
-                    className="mini-action-btn"
-                    onClick={() => setForm((current) => ({ ...current, symbol }))}
-                  >
-                    Use {symbol}
-                  </button>
-                ))}
+        <form className="alert-form" onSubmit={handleSubmit} noValidate>
+          <div className="alert-form__field">
+            <label htmlFor="alert-symbol">Symbol</label>
+            <input
+              id="alert-symbol"
+              className="form-control"
+              value={form.symbol}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, symbol: event.target.value.toUpperCase() }))
+              }
+              placeholder="e.g. AAPL"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {holdingSymbols.length ? (
+              <div className="alert-form__chips">
+                <span id="alert-holdings-label">From your holdings:</span>
+                <div role="group" aria-labelledby="alert-holdings-label" className="alert-form__chip-list">
+                  {holdingSymbols.map((symbol) => (
+                    <button
+                      key={symbol}
+                      type="button"
+                      className="alert-chip"
+                      aria-pressed={form.symbol === symbol}
+                      onClick={() => setForm((current) => ({ ...current, symbol }))}
+                    >
+                      {symbol}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : null}
+          </div>
 
-            <button type="submit" className="panel-button" disabled={alertActionLoading}>
-              <PlusCircle size={16} />
-              <span>{alertActionLoading ? 'Saving alert...' : 'Create alert'}</span>
+          <div className="alert-form__field">
+            <label htmlFor="alert-target">Target price (USD)</label>
+            <input
+              id="alert-target"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              step="0.01"
+              className="form-control alert-list__number"
+              value={form.targetPrice}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, targetPrice: event.target.value }))
+              }
+              placeholder="e.g. 250.00"
+            />
+          </div>
+
+          <div className="alert-form__field">
+            <label htmlFor="alert-direction">Direction</label>
+            <select
+              id="alert-direction"
+              className="form-control"
+              value={form.direction}
+              onChange={(event) =>
+                setForm((current) => ({ ...current, direction: event.target.value }))
+              }
+            >
+              <option value="above">Price rises to or above target</option>
+              <option value="below">Price falls to or below target</option>
+            </select>
+          </div>
+
+          <div className="alert-form__submit">
+            <button
+              type="submit"
+              className="btn btn-primary premium-auth-btn alert-form__button"
+              disabled={alertActionLoading}
+            >
+              {alertActionLoading ? 'Saving…' : 'Create alert'}
             </button>
-          </form>
-        </SectionPanel>
+          </div>
+        </form>
+      </section>
 
-        <SectionPanel
-          kicker="Manage"
-          title="Alert coverage"
-          description="Review how many alert rules are active and reuse symbols already present in your portfolio."
-          status={{ label: 'Live list', tone: 'info', live: true }}
-          className="trade-panel trade-panel--rail"
-        >
-          <StatusList items={alertInsights} />
-        </SectionPanel>
-      </div>
+      <section className="premium-card-block alert-card" aria-labelledby="your-alerts-title">
+        <div className="alert-card__head">
+          <h2 id="your-alerts-title" className="alert-card__title">Your alerts</h2>
+          <FilterPillGroup options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+        </div>
 
-      <DataTable
-        title="Your alerts"
-        className="table-panel--ledger"
-        status={{ label: `${alertCounts.total} rule${alertCounts.total === 1 ? '' : 's'}`, tone: alerts.length ? 'positive' : 'neutral' }}
-        rows={alertRows.length ? alertRows : [{ symbol: '—', target: '$0.00', direction: 'none', status: 'empty', created: '—' }]}
-        columns={[
-          { key: 'symbol', label: 'Symbol', emphasis: true },
-          { key: 'target', label: 'Target' },
-          {
-            key: 'direction',
-            label: 'Direction',
-            render: (value) => {
-              if (value === 'none') return '—';
-
-              return (
-                <span className={`status-indicator ${value === 'above' ? 'status-indicator--positive' : 'status-indicator--warning'}`}>
-                  {value === 'above' ? 'Above' : 'Below'}
-                </span>
-              );
-            },
-          },
-          {
-            key: 'status',
-            label: 'Status',
-            render: (value) => (
-              <span className={`status-indicator ${value === 'active' ? 'status-indicator--info' : value === 'triggered' ? 'status-indicator--warning' : 'status-indicator--neutral'}`}>
-                {value}
-              </span>
-            ),
-          },
-          { key: 'created', label: 'Created' },
-          {
-            key: 'actions',
-            label: 'Actions',
-            render: (_, row) =>
-              row.id ? (
-                <button
-                  type="button"
-                  className="mini-action-btn mini-action-btn--danger"
-                  onClick={() => handleDelete(row.id)}
-                  disabled={alertActionLoading}
-                >
-                  <Trash2 size={14} />
-                  <span>Delete</span>
-                </button>
-              ) : (
-                '—'
-              ),
-          },
-        ]}
-      />
+        {visibleAlerts.length ? (
+          <div className="alert-list">
+            <div className="alert-list__row alert-list__head" aria-hidden="true">
+              <span>Symbol</span>
+              <span>Direction</span>
+              <span>Target</span>
+              <span>Status</span>
+              <span>Created</span>
+              <span>Actions</span>
+            </div>
+            <ul className="alert-list__body">
+              {visibleAlerts.map((alert) => (
+                <AlertRow key={alert._id} alert={alert} busy={alertActionLoading} onDelete={handleDelete} />
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p className="alert-list__empty">{EMPTY_TEXT[filter]}</p>
+        )}
+      </section>
     </PremiumPage>
   );
 }

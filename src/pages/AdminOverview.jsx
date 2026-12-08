@@ -71,7 +71,7 @@ export default function AdminOverview({ isLoading = false }) {
       suffix: '',
       change: `${alerts.triggered || 0} triggered`,
       tone: 'warning',
-      status: { label: 'Alert engine', tone: 'warning', live: true },
+      status: { label: 'Alert engine', tone: 'warning' },
     },
     {
       label: 'Unread notices',

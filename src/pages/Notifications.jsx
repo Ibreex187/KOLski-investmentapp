@@ -142,14 +142,14 @@ export default function Notifications({ isLoading = false }) {
       <PageHero
         kicker="Notifications"
         title="Notifications center"
-        description="Review account activity, trade updates, and system notices in real time."
+        description="Account activity, trade updates, triggered price alerts and system notices."
         compact
         badge={{
           label: 'Unread',
           value: unreadCount,
           suffix: '',
           caption: `${items.length} total notifications`,
-          status: { label: 'Live feed', tone: unreadCount ? 'warning' : 'positive', live: true },
+          status: { label: 'Inbox', tone: unreadCount ? 'warning' : 'positive' },
         }}
       />
 
