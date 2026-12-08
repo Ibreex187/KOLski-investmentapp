@@ -3,7 +3,8 @@ import { landingNavItems, publicNavbarConfig } from '../components/layout/navbar
 import HeroSection from '../components/landing/HeroSection';
 import PreviewSection from '../components/landing/PreviewSection';
 import FeaturesSection from '../components/landing/FeaturesSection';
-import TrustSection from '../components/landing/TrustSection';
+import HowItWorksSection from '../components/landing/HowItWorksSection';
+import AboutSection from '../components/landing/AboutSection';
 import FaqSection from '../components/landing/FaqSection';
 import CtaSection from '../components/landing/CtaSection';
 import FooterSection from '../components/landing/FooterSection';
@@ -11,11 +12,13 @@ import RevealSection from '../components/landing/RevealSection';
 import {
   faqItems,
   featureCards,
-  footerLinks,
-  previewTabs,
-  reasonsToJoin,
-  testimonials,
-  trustHighlights,
+  footerColumns,
+  heroChecklist,
+  howItWorksSteps,
+  links,
+  previewScreens,
+  previewScreenSize,
+  projectLinks,
 } from '../content/landingContent';
 
 export default function LandingPage() {
@@ -24,28 +27,29 @@ export default function LandingPage() {
       <Navbar
         {...publicNavbarConfig}
         navItems={landingNavItems}
-        marketLabel="Built for modern investors"
+        metaLink={{ label: 'View on GitHub', href: links.frontendCode }}
       />
 
       <main className="landing-content">
         <RevealSection className="landing-hero premium-card-block" as="section">
-          <HeroSection reasonsToJoin={reasonsToJoin} />
-          <PreviewSection previewTabs={previewTabs} />
+          <HeroSection checklist={heroChecklist} />
+          <PreviewSection screens={previewScreens} size={previewScreenSize} />
         </RevealSection>
 
         <RevealSection>
-          <FeaturesSection featureCards={featureCards.slice(0, 3)} />
+          <FeaturesSection featureCards={featureCards} />
         </RevealSection>
 
         <RevealSection>
-          <TrustSection
-            trustHighlights={trustHighlights}
-            testimonials={testimonials.slice(0, 1)}
-          />
+          <HowItWorksSection steps={howItWorksSteps} />
         </RevealSection>
 
         <RevealSection>
-          <FaqSection faqItems={faqItems.slice(0, 3)} />
+          <AboutSection links={projectLinks} />
+        </RevealSection>
+
+        <RevealSection>
+          <FaqSection faqItems={faqItems} />
         </RevealSection>
 
         <RevealSection>
@@ -53,7 +57,7 @@ export default function LandingPage() {
         </RevealSection>
 
         <RevealSection>
-          <FooterSection footerLinks={footerLinks} />
+          <FooterSection columns={footerColumns} />
         </RevealSection>
       </main>
     </div>

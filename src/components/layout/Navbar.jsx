@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { Bell, CheckCheck, LogOut, Menu, Sparkles, TrendingUp, X } from 'lucide-react';
+import { Bell, CheckCheck, ExternalLink, LogOut, Menu, Sparkles, TrendingUp, X } from 'lucide-react';
 import { logoutUser } from '../../features/authSlice';
 import {
   fetchNotifications,
@@ -32,6 +32,7 @@ export default function Navbar({
   showLogout = false,
   tickerItems = [],
   marketLabel = '',
+  metaLink = null,
   showSignal = false,
   signalText = '',
   stats = [],
@@ -149,6 +150,18 @@ export default function Navbar({
                 <Sparkles size={14} />
                 <span>{marketLabel}</span>
               </div>
+            ) : null}
+
+            {metaLink?.href ? (
+              <a
+                className="nav-meta-link"
+                href={metaLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{metaLink.label}</span>
+                <ExternalLink size={13} aria-hidden="true" />
+              </a>
             ) : null}
 
             {shouldShowSignal ? (

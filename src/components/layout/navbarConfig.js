@@ -45,15 +45,17 @@ export const adminNavItems = [
   { to: '/admin/docs', label: 'API Docs', icon: Search },
 ];
 
+const BRAND_SUBTITLE = 'Paper trading with real market data';
+
 export const landingNavItems = [
   { to: '/', label: 'Home', end: true },
-  { to: '/login', label: 'Login' },
-  { to: '/register', label: 'Register' },
+  { to: '/login', label: 'Log in' },
+  { to: '/register', label: 'Create account' },
 ];
 
 export const privateNavbarConfig = {
   brandText: 'KOLski',
-  subtitle: 'Futuristic wealth intelligence',
+  subtitle: BRAND_SUBTITLE,
   navItems: dashboardNavItems,
   showTicker: false,
   tickerItems: [],
@@ -67,7 +69,7 @@ export const privateNavbarConfig = {
 
 export const publicNavbarConfig = {
   brandText: 'KOLski',
-  subtitle: 'Premium investment workspace',
+  subtitle: BRAND_SUBTITLE,
   showTicker: false,
   tickerItems: [],
   marketLabel: '',

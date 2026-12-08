@@ -1,215 +1,154 @@
 import {
-  BarChart3,
-  History,
-  LayoutDashboard,
+  Bell,
+  LineChart,
   ShieldCheck,
   TrendingUp,
   Wallet,
+  Landmark,
 } from 'lucide-react';
+import dashboardScreenshot from '../assets/landing/02-dashboard.png';
+import portfolioScreenshot from '../assets/landing/03-portfolio.png';
+import tradeScreenshot from '../assets/landing/05-trade.png';
 
-export const featureCards = [
-  {
-    title: 'Smart dashboard',
-    description: 'See your portfolio and priorities in one clear command view.',
-    icon: LayoutDashboard,
-  },
-  {
-    title: 'Portfolio tracking',
-    description: 'Monitor holdings and performance without extra noise.',
-    icon: Wallet,
-  },
-  {
-    title: 'Trading workspace',
-    description: 'Review opportunities and act from a cleaner workflow.',
-    icon: TrendingUp,
-  },
-  {
-    title: 'Watchlist monitoring',
-    description: 'Keep important assets in view and stay ready to move.',
-    icon: BarChart3,
-  },
-  {
-    title: 'Activity history',
-    description: 'Review past actions quickly for better clarity.',
-    icon: History,
-  },
-  {
-    title: 'Secure access',
-    description: 'Stay protected with a fast, personalized sign-in flow.',
-    icon: ShieldCheck,
-  },
+export const links = {
+  frontendCode: 'https://github.com/Ibreex187/KOLski-investmentapp',
+  backendCode: 'https://github.com/Ibreex187/KOLski-investmentBackend',
+  apiSpec: 'https://ko-lski-investment-backend.vercel.app/api/v1/docs/openapi.json',
+  githubProfile: 'https://github.com/Ibreex187',
+  linkedIn: 'https://www.linkedin.com/in/yusuf-ibrahim-45a328336',
+};
+
+export const heroChecklist = [
+  'Live quotes and a buy/sell ticket that shows the cost before you confirm',
+  'Portfolio performance compared with the S&P 500',
+  'Price alerts by email, and a CSV export of every trade',
 ];
 
-export const reasonsToJoin = [
-  'A single workspace for dashboard, portfolio, watchlist, and history.',
-  'A modern interface designed to reduce noise and increase confidence.',
-  'Clearer investing decisions with better visibility into what matters most.',
-];
-
-export const gettingStarted = [
-  'Create your account and open your personal investment workspace.',
-  'Track your portfolio, watchlist, and recent activity in one place.',
-  'Stay focused and make decisions with more confidence.',
-];
-
-export const trustHighlights = [
-  {
-    title: 'Clean workflow design',
-    text: 'KOLski keeps your investing tools organized in one focused workspace instead of scattered screens.',
-  },
-  {
-    title: 'Decision-ready visibility',
-    text: 'Users can quickly review their dashboard, portfolio, watchlist, and recent history without friction.',
-  },
-  {
-    title: 'Built to grow',
-    text: 'The experience is structured to expand naturally with live data, smarter insights, and deeper analytics.',
-  },
-];
-
-export const faqItems = [
-  {
-    question: 'What can I do with KOLski after signing up?',
-    answer:
-      'You can access a premium workspace for tracking your portfolio, managing your watchlist, reviewing history, and staying organized around investment decisions.',
-  },
-  {
-    question: 'Is KOLski designed for beginners or active investors?',
-    answer:
-      'It is built to feel approachable for newer users while still giving more serious investors a cleaner command center for daily use.',
-  },
-  {
-    question: 'Will the platform support more live data later?',
-    answer:
-      'Yes. The current structure is intentionally set up so real-time stats, analytics, and richer market integrations can be added cleanly.',
-  },
-];
-
-export const testimonials = [
-  {
-    quote:
-      'I want one place where I can see my portfolio, watchlist, and recent activity without jumping between tabs all day.',
-    name: 'Ayo M.',
-    role: 'Retail investor',
-  },
-  {
-    quote:
-      'The premium layout makes the product feel more focused and easier to trust than most cluttered finance dashboards.',
-    name: 'Sandra K.',
-    role: 'Swing trader',
-  },
-  {
-    quote:
-      'KOLski looks like the kind of workspace that helps me stay organized and act faster when opportunities appear.',
-    name: 'David T.',
-    role: 'Market watcher',
-  },
-];
-
-export const pricingPlans = [
-  {
-    name: 'Starter',
-    price: 'Free',
-    description: 'A clean entry point for users who want to explore the platform and set up their core workflow.',
-    features: ['Dashboard access', 'Watchlist setup', 'Portfolio overview'],
-    highlighted: false,
-    badge: '',
-  },
-  {
-    name: 'Pro',
-    price: '$12/mo',
-    description: 'For users who want a more premium workspace with deeper visibility and a stronger daily routine.',
-    features: ['Everything in Starter', 'Advanced activity tracking', 'Priority insights layout'],
-    highlighted: true,
-    badge: 'Most popular',
-  },
-  {
-    name: 'Elite',
-    price: '$24/mo',
-    description: 'A future-ready tier for investors who want the most polished experience as the platform expands.',
-    features: ['Everything in Pro', 'Expanded analytics', 'Growth-ready premium tools'],
-    highlighted: false,
-    badge: '',
-  },
-];
-
-export const footerLinks = [
-  {
-    title: 'Platform',
-    links: [
-      { label: 'Home', to: '/' },
-      { label: 'Login', to: '/login' },
-      { label: 'Register', to: '/register' },
-    ],
-  },
-  {
-    title: 'Explore',
-    links: [
-      { label: 'Dashboard', to: '/login' },
-      { label: 'Portfolio', to: '/login' },
-      { label: 'Watchlist', to: '/login' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { label: 'Get Started', to: '/register' },
-      { label: 'Sign In', to: '/login' },
-      { label: 'Access Workspace', to: '/login' },
-    ],
-  },
-];
-
-export const previewTabs = [
+// Screenshots of the demo account (1440 × 900).
+export const previewScreens = [
   {
     key: 'dashboard',
     label: 'Dashboard',
-    tooltip: 'See your account snapshot and momentum instantly.',
-    metricLabel: 'Total balance',
-    counter: { value: 128430, prefix: '$' },
-    trend: '+$4,280 this month',
-    badges: [
-      { text: 'Portfolio +8.4%', tooltip: 'Monthly portfolio growth' },
-      { text: 'AI signal active', tone: 'blue', tooltip: 'Momentum signal detected' },
-    ],
-    bars: [42, 66, 54, 82, 70, 92],
-    cards: [
-      { title: 'Watchlist', text: '6 assets tracked' },
-      { title: 'History', text: '14 recent actions' },
-    ],
+    src: dashboardScreenshot,
+    alt: 'KOLski dashboard for the demo account, showing total value, cash balance, triggered alerts, returns compared with SPY, and an action feed.',
   },
   {
     key: 'portfolio',
     label: 'Portfolio',
-    tooltip: 'Track allocation, diversification, and holdings in one view.',
-    metricLabel: 'Active holdings',
-    counter: { value: 18, suffix: ' holdings' },
-    trend: '92% diversification score',
-    badges: [
-      { text: 'Risk balanced', tooltip: 'Portfolio risk remains within range' },
-      { text: 'ETF core strong', tone: 'blue', tooltip: 'Core long-term holdings are stable' },
-    ],
-    bars: [68, 48, 76, 62, 58, 84],
-    cards: [
-      { title: 'Allocation', text: 'Tech + ETFs leading' },
-      { title: 'Performance', text: 'Outperforming this week' },
+    src: portfolioScreenshot,
+    alt: 'KOLski portfolio overview for the demo account, showing cash balance, total deposited and withdrawn, open holdings, and profit or loss.',
+  },
+  {
+    key: 'trade',
+    label: 'Trade',
+    src: tradeScreenshot,
+    alt: 'KOLski trade page for the demo account, showing available cash, holdings, pending funding requests, and the buy and sell tickets.',
+  },
+];
+export const previewScreenSize = { width: 1440, height: 900 };
+
+export const featureCards = [
+  {
+    title: 'Trade with live prices',
+    description: 'Search for a stock, see its current quote, and buy or sell against your virtual cash.',
+    icon: LineChart,
+  },
+  {
+    title: 'Track your portfolio',
+    description: 'Holdings, average cost, realised and unrealised profit, and allocation, updated after every trade.',
+    icon: Wallet,
+  },
+  {
+    title: 'Measure performance',
+    description: 'Daily snapshots show how your returns change over time and how they compare with the S&P 500 (SPY).',
+    icon: TrendingUp,
+  },
+  {
+    title: 'Set price alerts',
+    description: 'Choose a price above or below the market. KOLski checks it during US trading hours and emails you when it triggers.',
+    icon: Bell,
+  },
+  {
+    title: 'Fund your account',
+    description: 'Request deposits and withdrawals of virtual cash. An admin reviews and approves each one, as a brokerage would.',
+    icon: Landmark,
+  },
+  {
+    title: 'Stay in control',
+    description: 'Email verification, password reset by one-time code, and a list of active sessions you can sign out remotely.',
+    icon: ShieldCheck,
+  },
+];
+
+export const howItWorksSteps = [
+  {
+    title: 'Open the demo or create an account',
+    text: 'The demo needs no sign-up. A new account starts with an empty portfolio.',
+  },
+  {
+    title: 'Add virtual cash',
+    text: 'Request a deposit. Once it is approved, the money is ready to trade.',
+  },
+  {
+    title: 'Trade and track',
+    text: 'Buy and sell, set alerts, and watch your performance build up over time.',
+  },
+];
+
+export const projectLinks = [
+  { label: 'Frontend code', href: links.frontendCode },
+  { label: 'Backend code', href: links.backendCode },
+  { label: 'API specification (OpenAPI)', href: links.apiSpec },
+  { label: 'Connect on LinkedIn', href: links.linkedIn },
+];
+
+export const faqItems = [
+  {
+    question: 'Is this real money?',
+    answer:
+      'No. Every balance in KOLski is virtual. Deposits and withdrawals are simulated requests that an admin reviews; nothing is ever charged or paid out.',
+  },
+  {
+    question: 'Where do the prices come from?',
+    answer:
+      "From Alpha Vantage's free market-data service. The free tier limits how many requests can be made each day, so quotes can be delayed and a lookup may occasionally be unavailable.",
+  },
+  {
+    question: 'What is the demo account?',
+    answer:
+      'A shared sample portfolio anyone can use without signing up. Trades in it really run through the app, other visitors can see them, and the data resets every day.',
+  },
+  {
+    question: 'Is my data safe?',
+    answer:
+      "Passwords are hashed, sessions can be revoked, and email addresses must be verified. As this is a portfolio project, please don't reuse an important password.",
+  },
+];
+
+// Footer columns. An item is one of: { demo: true } (starts the demo login),
+// { to } (in-app route) or { href } (external, opens in a new tab).
+export const footerColumns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Live demo', demo: true },
+      { label: 'Create account', to: '/register' },
+      { label: 'Log in', to: '/login' },
     ],
   },
   {
-    key: 'watchlist',
-    label: 'Watchlist',
-    tooltip: 'Stay ready for the next move with focused market signals.',
-    metricLabel: 'Priority signals',
-    counter: { value: 6, suffix: ' alerts' },
-    trend: '3 breakout setups today',
-    badges: [
-      { text: 'NVDA alert', tooltip: 'Breakout near resistance' },
-      { text: 'BTC volume rising', tone: 'blue', tooltip: 'Volume confirms momentum' },
+    title: 'Project',
+    links: [
+      { label: 'Frontend code', href: links.frontendCode },
+      { label: 'Backend code', href: links.backendCode },
+      { label: 'API specification', href: links.apiSpec },
     ],
-    bars: [28, 52, 61, 74, 69, 88],
-    cards: [
-      { title: 'Top alert', text: 'Tesla breakout watch' },
-      { title: 'Best setup', text: 'Ethereum support zone' },
+  },
+  {
+    title: 'Developer',
+    links: [
+      { label: 'GitHub profile', href: links.githubProfile },
+      { label: 'LinkedIn', href: links.linkedIn },
     ],
   },
 ];

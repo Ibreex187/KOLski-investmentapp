@@ -1,9 +1,8 @@
 export default function FaqSection({ faqItems = [] }) {
   return (
-    <section className="landing-section">
+    <section className="landing-section" aria-labelledby="landing-faq-title">
       <div className="landing-section__head">
-        <span className="page-kicker">FAQ</span>
-        <h2>Only the questions that matter before getting started</h2>
+        <h2 id="landing-faq-title">Questions</h2>
       </div>
 
       <div className="faq-list">
