@@ -93,13 +93,7 @@ Other scripts:
 
 ## Deployment
 
-This app deploys to two targets from `main`:
-
-- **Vercel** (`vercel.json`) — the canonical deployment, served from the domain root.
-- **GitHub Pages** (`.github/workflows/deploy-pages.yml`) — served from a
-  `/KOLski-investmentapp/` subpath; the build sets `GITHUB_PAGES=true` so Vite emits
-  asset URLs with that prefix (`vite.config.js`). Building without that flag (the
-  default, what Vercel uses) emits root-relative URLs instead.
+The app deploys to Vercel from `main` (`vercel.json`), served from the domain root.
 
 ## License
 
