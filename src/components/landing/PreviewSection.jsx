@@ -39,7 +39,8 @@ export default function PreviewSection({ screens = [], size }) {
           className="landing-preview__figure"
         >
           <div className="landing-preview__frame">
-            {screens.map((screen) => (
+            {/* The first screen is visible on load, so it loads eagerly; the others are lazy. */}
+            {screens.map((screen, index) => (
               <img
                 key={screen.key}
                 src={screen.src}
@@ -47,7 +48,8 @@ export default function PreviewSection({ screens = [], size }) {
                 aria-hidden={screen.key === active.key ? undefined : true}
                 width={size?.width}
                 height={size?.height}
-                loading="lazy"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
                 decoding="async"
                 className={`landing-preview__image${screen.key === active.key ? ' is-active' : ''}`}
               />

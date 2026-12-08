@@ -6,9 +6,9 @@ import {
   Wallet,
   Landmark,
 } from 'lucide-react';
-import dashboardScreenshot from '../assets/landing/02-dashboard.png';
-import portfolioScreenshot from '../assets/landing/03-portfolio.png';
-import tradeScreenshot from '../assets/landing/05-trade.png';
+import dashboardScreenshot from '../assets/landing/02-dashboard.webp';
+import portfolioScreenshot from '../assets/landing/03-portfolio.webp';
+import tradeScreenshot from '../assets/landing/05-trade.webp';
 
 export const links = {
   frontendCode: 'https://github.com/Ibreex187/KOLski-investmentapp',
