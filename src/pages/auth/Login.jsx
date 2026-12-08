@@ -8,23 +8,13 @@ import { Eye, EyeOff, Lock, Mail, PlayCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { loginUser, loginAsDemo, clearError } from '../../features/authSlice';
 import AuthShell from '../../components/common/AuthShell';
+import { AUTH_CHECKLIST } from '../../components/common/authChecklist';
 import InlineLoader from '../../components/common/InlineLoader';
 
 const schema = z.object({
   email: z.string().trim().email('Enter a valid email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
-
-const loginHighlights = [
-  {
-    title: 'Fast access to your workspace',
-    text: 'Jump back into your dashboard, portfolio, and watchlist from one secure sign-in.',
-  },
-  {
-    title: 'Cleaner daily routine',
-    text: 'Return to a calmer investing experience built to reduce noise and keep you focused.',
-  },
-];
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -84,10 +74,10 @@ export default function Login() {
   return (
     <AuthShell
       kicker="Welcome back"
-      title="Sign in to your investment workspace"
-      description="Continue where you left off with a cleaner, more organized view of your investing flow."
-      highlights={loginHighlights}
-      formSubtitle="Enter your details to continue to KOLski."
+      title="Log in to KOLski"
+      description="Pick up where you left off: your portfolio, watchlist and price alerts."
+      checklist={AUTH_CHECKLIST}
+      formSubtitle="Enter your email and password."
       footerText="Don't have an account?"
       footerLinkTo="/register"
       footerLinkLabel="Create one"
@@ -151,7 +141,7 @@ export default function Login() {
 
         <button
           type="button"
-          className="btn btn-outline-secondary w-100 py-2 premium-auth-btn"
+          className="btn w-100 py-2 mt-3 auth-secondary-btn"
           onClick={handleTryDemo}
           disabled={startingDemo || submitting}
         >
@@ -164,8 +154,6 @@ export default function Login() {
             </>
           )}
         </button>
-
-        <p className="auth-submit-note">Secure sign-in with quick access to your personal workspace.</p>
       </form>
     </AuthShell>
   );

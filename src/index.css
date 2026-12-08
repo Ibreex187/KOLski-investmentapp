@@ -93,7 +93,7 @@ textarea:focus-visible,
 }
 
 .auth-showcase__panel {
-  min-height: 100%;
+  align-self: start;
 }
 
 .auth-form-rail {
@@ -115,7 +115,7 @@ textarea:focus-visible,
 }
 
 .auth-copy-card {
-  justify-content: center;
+  justify-content: flex-start;
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(9, 31, 49, 0.7));
 }
 
@@ -140,23 +140,25 @@ textarea:focus-visible,
   max-width: 56ch;
 }
 
-.auth-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-top: 1rem;
+.auth-checklist {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #e2e8f0;
 }
 
-.auth-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.2);
-  background: rgba(37, 99, 235, 0.08);
-  color: #dbeafe;
-  font-size: 0.78rem;
+.auth-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.auth-checklist svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: #2dd4bf;
 }
 
 .auth-feature-list {
@@ -192,7 +194,41 @@ textarea:focus-visible,
 
 .auth-subcopy,
 .auth-footer-copy {
+  color: #a5b4c8;
   font-size: 0.9rem;
+}
+
+/* #7dd3fc: at least 10.2:1 on the card (Bootstrap's .text-primary was 3.8:1). */
+.auth-footer-link {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer-link:hover,
+.auth-footer-link:focus-visible {
+  color: #dbeafe;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Secondary action (e.g. "Try the live demo instead"): outlined, so it reads as the
+   alternative to the filled primary button. */
+.auth-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(148, 163, 184, 0.5) !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+
+.auth-secondary-btn:hover,
+.auth-secondary-btn:focus-visible {
+  border-color: rgba(125, 211, 252, 0.7) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
 }
 
 .premium-auth-btn {

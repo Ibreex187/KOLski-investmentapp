@@ -8,10 +8,14 @@ import { AtSign, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { registerUser, clearError } from '../../features/authSlice';
 import AuthShell from '../../components/common/AuthShell';
+import { AUTH_CHECKLIST } from '../../components/common/authChecklist';
 import InlineLoader from '../../components/common/InlineLoader';
 
 const USERNAME_PATTERN = /^[A-Za-z0-9]{3,20}$/;
 const USERNAME_RULE = 'Use 3-20 letters or numbers only';
+// The server's only password rule (express-validator and the user model): at least 8
+// characters. There is no complexity rule and no maximum.
+const PASSWORD_MIN_LENGTH = 8;
 const FORM_FIELDS = ['name', 'username', 'email', 'password'];
 
 const schema = z.object({
@@ -19,23 +23,12 @@ const schema = z.object({
   // Must match the server's rule (express-validator isAlphanumeric + length 3-20).
   username: z.string().trim().regex(USERNAME_PATTERN, USERNAME_RULE),
   email: z.string().trim().email('Enter a valid email'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z.string().min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters`),
   confirmPassword: z.string().min(1, 'Please confirm your password'),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
 });
-
-const registerHighlights = [
-  {
-    title: 'Set up in minutes',
-    text: 'Create your account quickly and open a cleaner workspace for your daily investing routine.',
-  },
-  {
-    title: 'Built for clarity',
-    text: 'Track your watchlist, portfolio, and activity in one place without unnecessary clutter.',
-  },
-];
 
 export default function Register() {
   const dispatch = useDispatch();
@@ -100,10 +93,10 @@ export default function Register() {
   return (
     <AuthShell
       kicker="Create account"
-      title="Start with a cleaner investing setup"
-      description="Create your KOLski account and get immediate access to a more organized workspace."
-      highlights={registerHighlights}
-      formSubtitle="Set up your details to start exploring the platform."
+      title="Create your KOLski account"
+      description="Sign up, verify your email, request virtual cash and start trading at live prices. No real money involved."
+      checklist={AUTH_CHECKLIST}
+      formSubtitle="All fields are required."
       footerText="Already have an account?"
       footerLinkTo="/login"
       footerLinkLabel="Sign in"
@@ -183,9 +176,8 @@ export default function Register() {
           </div>
           {errors.password && <p className="error-text">{errors.password.message}</p>}
           <div className="auth-password-hint">
-            <span className={passwordValue.length >= 8 ? 'is-met' : ''}>At least 8 characters</span>
-            <span className={/[A-Za-z]/.test(passwordValue) && /\d/.test(passwordValue) ? 'is-met' : ''}>
-              Letters and numbers recommended
+            <span className={passwordValue.length >= PASSWORD_MIN_LENGTH ? 'is-met' : ''}>
+              At least {PASSWORD_MIN_LENGTH} characters
             </span>
           </div>
         </div>
@@ -221,8 +213,6 @@ export default function Register() {
         >
           {submitting ? <InlineLoader label="Creating account..." /> : 'Create Account'}
         </button>
-
-        <p className="auth-submit-note">Create your account now and start with a cleaner investing workflow.</p>
       </form>
     </AuthShell>
   );
