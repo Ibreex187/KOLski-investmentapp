@@ -19,6 +19,7 @@ import {
   fetchPriceAlerts,
 } from '../features/portfolioSlice';
 import { formatCurrency, formatDate } from '../services/formatters';
+import { countAlertsByStatus, getAlertStatus } from '../features/alertStatus';
 
 const initialForm = {
   symbol: '',
@@ -63,14 +64,16 @@ export default function Alerts({ isLoading = false }) {
   const holdings = Array.isArray(overview?.holdings) ? overview.holdings : [];
   const suggestedSymbols = [...new Set(holdings.map((item) => item.symbol).filter(Boolean))].slice(0, 5);
 
+  const alertCounts = useMemo(() => countAlertsByStatus(alerts), [alerts]);
+
   const alertInsights = useMemo(() => {
     const aboveCount = alerts.filter((item) => item.direction === 'above').length;
     const belowCount = alerts.filter((item) => item.direction === 'below').length;
 
     return [
       {
-        text: `${alerts.length} active alert${alerts.length === 1 ? '' : 's'} currently configured for your account.`,
-        status: { label: alerts.length ? 'Monitoring' : 'No alerts', tone: alerts.length ? 'positive' : 'neutral' },
+        text: `${alertCounts.active} active alert${alertCounts.active === 1 ? '' : 's'} currently configured for your account.`,
+        status: { label: alertCounts.active ? 'Monitoring' : 'No alerts', tone: alertCounts.active ? 'positive' : 'neutral' },
       },
       {
         text: `${aboveCount} above-threshold and ${belowCount} below-threshold rules are live.`,
@@ -86,20 +89,19 @@ export default function Alerts({ isLoading = false }) {
             status: { label: 'Open watch', tone: 'warning' },
           },
     ];
-  }, [alerts, suggestedSymbols]);
+  }, [alerts, alertCounts, suggestedSymbols]);
 
   const alertSummaryCards = useMemo(() => {
     const aboveCount = alerts.filter((item) => item.direction === 'above').length;
     const belowCount = alerts.filter((item) => item.direction === 'below').length;
-    const triggeredCount = alerts.filter((item) => item.triggered || item.status === 'triggered').length;
 
     return [
-      { label: 'Active alerts', value: alerts.length, note: 'Rules currently tracking prices' },
+      { label: 'Active alerts', value: alertCounts.active, note: 'Rules currently tracking prices' },
       { label: 'Above target', value: aboveCount, note: 'Upside alert rules' },
       { label: 'Below target', value: belowCount, note: 'Downside alert rules' },
-      { label: 'Triggered', value: triggeredCount, note: 'Rules that already fired' },
+      { label: 'Triggered', value: alertCounts.triggered, note: 'Rules that already fired' },
     ];
-  }, [alerts]);
+  }, [alerts, alertCounts]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -140,7 +142,7 @@ export default function Alerts({ isLoading = false }) {
     symbol: item.symbol,
     target: formatCurrency(item.target_price),
     direction: item.direction,
-    status: item.status || (item.triggered ? 'triggered' : 'active'),
+    status: getAlertStatus(item),
     created: formatDate(item.createdAt),
   }));
 
@@ -174,7 +176,7 @@ export default function Alerts({ isLoading = false }) {
         compact
         badge={{
           label: 'Active alerts',
-          value: alerts.length,
+          value: alertCounts.active,
           suffix: '',
           caption: 'live tracking',
           status: { label: 'Live rules', tone: 'info', live: true },
@@ -280,9 +282,9 @@ export default function Alerts({ isLoading = false }) {
       </div>
 
       <DataTable
-        title="Active price alerts"
+        title="Your alerts"
         className="table-panel--ledger"
-        status={{ label: `${alerts.length} rule${alerts.length === 1 ? '' : 's'}`, tone: alerts.length ? 'positive' : 'neutral' }}
+        status={{ label: `${alertCounts.total} rule${alertCounts.total === 1 ? '' : 's'}`, tone: alerts.length ? 'positive' : 'neutral' }}
         rows={alertRows.length ? alertRows : [{ symbol: '—', target: '$0.00', direction: 'none', status: 'empty', created: '—' }]}
         columns={[
           { key: 'symbol', label: 'Symbol', emphasis: true },
