@@ -14,15 +14,10 @@ const schema = z.object({
   email: z.string().trim().email('Enter a valid email'),
 });
 
-const forgotHighlights = [
-  {
-    title: 'Secure recovery flow',
-    text: 'We will send a one-time code to your email so you can verify access safely.',
-  },
-  {
-    title: 'Quick return to your workspace',
-    text: 'Complete the reset process in a few steps and get back to your dashboard faster.',
-  },
+const forgotSteps = [
+  'We email you a 6-digit code',
+  'Enter it on the next page',
+  'Choose a new password',
 ];
 
 export default function ForgotPassword() {
@@ -73,12 +68,12 @@ export default function ForgotPassword() {
     <AuthShell
       kicker="Recover access"
       title="Forgot your password?"
-      description="Enter your email and we will send a secure one-time code so you can reset your password."
-      highlights={forgotHighlights}
-      formSubtitle="Request a password reset code for your KOLski account."
+      description="Enter the email you signed up with and we will send you a code to reset your password."
+      checklist={forgotSteps}
+      formSubtitle="We will email you a reset code."
       footerText="Remembered your password?"
       footerLinkTo="/login"
-      footerLinkLabel="Back to sign in"
+      footerLinkLabel="Log in"
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="auth-form-stack">
         <div className="mb-3">
@@ -104,10 +99,6 @@ export default function ForgotPassword() {
         >
           {submitting ? <InlineLoader label="Sending code..." /> : 'Send reset code'}
         </button>
-
-        <p className="auth-submit-note">
-          We will email a 6-digit OTP that you can use on the next screen.
-        </p>
 
         <p className="auth-inline-note">
           Already have a code?{' '}

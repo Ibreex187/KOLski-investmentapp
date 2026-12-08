@@ -22,15 +22,10 @@ const schema = z.object({
   confirmPassword: z.string().optional(),
 });
 
-const resetHighlights = [
-  {
-    title: 'Verify in two quick steps',
-    text: 'Confirm your email code first, then choose a new password to regain access safely.',
-  },
-  {
-    title: 'Built for account safety',
-    text: 'Your recovery flow uses a time-limited code and a secure reset token.',
-  },
+const resetSteps = [
+  'Enter the 6-digit code from your email',
+  'Choose a new password of at least 8 characters',
+  'Codes expire: request a new one if yours does not work',
 ];
 
 export default function ResetPassword() {
@@ -142,9 +137,9 @@ export default function ResetPassword() {
     <AuthShell
       kicker="Reset password"
       title={isCodeVerified ? 'Create a new password' : 'Verify your reset code'}
-      description="Use the one-time code from your email to confirm your identity and restore access securely."
-      highlights={resetHighlights}
-      formSubtitle="Complete the reset flow for your KOLski account."
+      description="Enter the code we emailed you, then choose a new password."
+      checklist={resetSteps}
+      formSubtitle="Reset the password for your KOLski account."
       footerText="Need a fresh code?"
       footerLinkTo="/forgot-password"
       footerLinkLabel="Request another one"
@@ -255,14 +250,14 @@ export default function ResetPassword() {
 
         <p className="auth-submit-note">
           {isCodeVerified
-            ? 'Choose a strong new password, then return to sign in.'
+            ? 'Choose a new password, then log in with it.'
             : 'Enter the code from your email before setting a new password.'}
         </p>
 
         <p className="auth-inline-note">
-          Back to{' '}
+          Remembered it?{' '}
           <Link to="/login" className="auth-inline-link">
-            sign in
+            Log in
           </Link>
         </p>
       </form>

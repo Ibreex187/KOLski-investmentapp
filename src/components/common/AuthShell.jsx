@@ -8,7 +8,6 @@ export default function AuthShell({
   title,
   description,
   checklist = [],
-  highlights = [],
   formSubtitle,
   footerText,
   footerLinkTo,
@@ -35,17 +34,6 @@ export default function AuthShell({
                   </li>
                 ))}
               </ul>
-            ) : null}
-
-            {highlights.length ? (
-              <div className="auth-feature-list">
-                {highlights.map((item) => (
-                  <div key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{item.text}</span>
-                  </div>
-                ))}
-              </div>
             ) : null}
           </div>
 

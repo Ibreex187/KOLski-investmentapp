@@ -99,7 +99,7 @@ export default function Register() {
       formSubtitle="All fields are required."
       footerText="Already have an account?"
       footerLinkTo="/login"
-      footerLinkLabel="Sign in"
+      footerLinkLabel="Log in"
     >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="auth-form-stack">
         <div className="mb-3">
@@ -211,7 +211,7 @@ export default function Register() {
           className="btn btn-primary w-100 py-2 premium-auth-btn"
           disabled={submitting}
         >
-          {submitting ? <InlineLoader label="Creating account..." /> : 'Create Account'}
+          {submitting ? <InlineLoader label="Creating account..." /> : 'Create account'}
         </button>
       </form>
     </AuthShell>

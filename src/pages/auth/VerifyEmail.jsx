@@ -12,15 +12,10 @@ import {
 import AuthShell from '../../components/common/AuthShell';
 import InlineLoader from '../../components/common/InlineLoader';
 
-const verifyHighlights = [
-  {
-    title: 'Email-first security',
-    text: 'Your account verification is linked to a secure token and sign-in flow.',
-  },
-  {
-    title: 'Manual fallback supported',
-    text: 'If the email link opens on a different host, you can still paste the token and verify here.',
-  },
+const verifySteps = [
+  'Open the link in the verification email',
+  'Or paste the token from that email below',
+  'Links expire: send a new email if yours has',
 ];
 
 export default function VerifyEmail() {
@@ -125,12 +120,12 @@ export default function VerifyEmail() {
     <AuthShell
       kicker="Verify access"
       title="Verify your email"
-      description="Complete email verification to unlock the full KOLski sign-in and session experience."
-      highlights={verifyHighlights}
-      formSubtitle="Use the link from your inbox or request a fresh verification email here."
+      description="You need to verify your email before you can log in."
+      checklist={verifySteps}
+      formSubtitle="Use the link from your inbox or send a new verification email."
       footerText="Already verified?"
       footerLinkTo="/login"
-      footerLinkLabel="Back to sign in"
+      footerLinkLabel="Log in"
     >
       <form onSubmit={handleSubmit(onVerify)} noValidate className="auth-form-stack">
         <div className="auth-step-badge">
@@ -181,11 +176,11 @@ export default function VerifyEmail() {
           className="btn btn-primary w-100 py-2 premium-auth-btn"
           disabled={verifyEmailLoading || sendVerificationLoading}
         >
-          {verifyEmailLoading ? <InlineLoader label="Verifying..." /> : 'Verify email now'}
+          {verifyEmailLoading ? <InlineLoader label="Verifying..." /> : 'Verify email'}
         </button>
 
         <p className="auth-submit-note">
-          Open the email link directly or paste the token above if you are testing across environments.
+          The token is in the same email as the verification link.
         </p>
 
         <p className="auth-inline-note">

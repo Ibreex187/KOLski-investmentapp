@@ -136,7 +136,7 @@ export default function Login() {
           className="btn btn-primary w-100 py-2 premium-auth-btn"
           disabled={submitting}
         >
-          {submitting ? <InlineLoader label="Signing in..." /> : 'Sign In'}
+          {submitting ? <InlineLoader label="Logging in..." /> : 'Log in'}
         </button>
 
         <button
