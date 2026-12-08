@@ -21,11 +21,11 @@ export default function Account() {
   const dispatch = useDispatch();
   const { user, loading, error } = useSelector((state) => state.auth);
 
+  // Always refresh from /me on open: the user kept from login may be stale or partial
+  // (e.g. lastLogin, cash balance). The existing user stays on screen while it loads.
   useEffect(() => {
-    if (!user) {
-      dispatch(fetchCurrentUser());
-    }
-  }, [dispatch, user]);
+    dispatch(fetchCurrentUser());
+  }, [dispatch]);
 
   useEffect(() => {
     if (error) {
