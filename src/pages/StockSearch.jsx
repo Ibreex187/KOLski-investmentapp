@@ -51,11 +51,9 @@ export default function StockSearch() {
     symbol: item.symbol,
     name: item.name,
     type: item.type,
-    region: item.region,
   }));
 
   const resultSummaryCards = useMemo(() => {
-    const uniqueRegions = new Set(rows.map((item) => item.region).filter(Boolean));
     const uniqueTypes = new Set(rows.map((item) => item.type).filter(Boolean));
 
     return [
@@ -63,11 +61,6 @@ export default function StockSearch() {
         label: 'Matches',
         value: rows.length,
         note: queryFromUrl ? `for ${queryFromUrl}` : 'Search result count',
-      },
-      {
-        label: 'Regions',
-        value: uniqueRegions.size,
-        note: 'Distinct market regions',
       },
       {
         label: 'Instrument types',
@@ -118,7 +111,7 @@ export default function StockSearch() {
       <SectionPanel
         kicker="Lookup"
         title="Find a stock or ETF"
-        description="Search by ticker or company name. Some symbols may return fewer results depending on the market data provider."
+        description="Search US-listed stocks and ETFs by ticker or company name."
         status={{ label: 'Live data', tone: 'positive', live: true }}
         className="feature-panel--large"
       >
@@ -147,7 +140,6 @@ export default function StockSearch() {
             { key: 'symbol', emphasis: true },
             { key: 'name' },
             { key: 'type' },
-            { key: 'region' },
             {
               key: 'actions',
               render: (_, row) => (

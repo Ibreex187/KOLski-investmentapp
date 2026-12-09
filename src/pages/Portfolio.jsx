@@ -13,7 +13,7 @@ import {
   clearPortfolioError,
   fetchPortfolioOverview,
 } from '../features/portfolioSlice';
-import { formatCurrency, formatDateTime } from '../services/formatters';
+import { formatCurrency, formatDateTime, formatPercent } from '../services/formatters';
 
 export default function Portfolio({ isLoading = false }) {
   const dispatch = useDispatch();
@@ -38,18 +38,23 @@ export default function Portfolio({ isLoading = false }) {
 
   const portfolio = overview?.portfolio || {};
   const holdings = Array.isArray(overview?.holdings) ? overview.holdings : [];
+  // Live valuation from the server, computed exactly as on the Dashboard and Analytics.
+  const summary = overview?.summary || {};
+  const currency = portfolio.currency || 'USD';
 
   const portfolioSummaryCards = useMemo(
     () => [
       {
-        label: 'Total deposited',
-        value: formatCurrency(portfolio.total_deposited, portfolio.currency || 'USD'),
-        note: 'Cash added to the account',
+        label: 'Total value',
+        value: formatCurrency(summary.total_value, currency),
+        note: 'Cash plus holdings at live prices',
       },
       {
-        label: 'Total withdrawn',
-        value: formatCurrency(portfolio.total_withdrawn, portfolio.currency || 'USD'),
-        note: 'Cash removed from the account',
+        label: 'Market value',
+        value: formatCurrency(summary.market_value, currency),
+        note: summary.unpriced_holdings
+          ? `${summary.unpriced_holdings} at average cost (price unavailable)`
+          : 'Holdings at live prices',
       },
       {
         label: 'Open holdings',
@@ -57,12 +62,12 @@ export default function Portfolio({ isLoading = false }) {
         note: holdings.length ? 'Assets currently in the portfolio' : 'No current positions',
       },
       {
-        label: 'Profit/Loss',
-        value: formatCurrency(portfolio.profit_loss, portfolio.currency || 'USD'),
-        note: 'Current unrealized and realized result',
+        label: 'Unrealised P/L',
+        value: formatCurrency(summary.unrealized_pnl, currency),
+        note: `${formatPercent(summary.unrealized_pnl_percent)} on cost`,
       },
     ],
-    [holdings.length, portfolio.currency, portfolio.profit_loss, portfolio.total_deposited, portfolio.total_withdrawn]
+    [currency, holdings.length, summary.market_value, summary.total_value, summary.unpriced_holdings, summary.unrealized_pnl, summary.unrealized_pnl_percent]
   );
 
   const rows = holdings.map((holding) => ({
@@ -70,7 +75,12 @@ export default function Portfolio({ isLoading = false }) {
     asset: holding.symbol,
     name: holding.name || holding.symbol,
     shares: holding.shares,
-    average: formatCurrency(holding.average_price, portfolio.currency || 'USD'),
+    average: formatCurrency(holding.average_price, currency),
+    price: holding.price_source === 'average_cost'
+      ? 'Price unavailable'
+      : formatCurrency(holding.live_price, currency),
+    marketValue: formatCurrency(holding.market_value, currency),
+    pnl: `${formatCurrency(holding.unrealized_pnl, currency)} (${formatPercent(holding.unrealized_pnl_percent)})`,
     sector: holding.sector || 'Uncategorized',
   }));
 
@@ -103,8 +113,8 @@ export default function Portfolio({ isLoading = false }) {
       value: formatDateTime(portfolio.last_updated),
     },
     {
-      label: 'Profit/Loss',
-      value: formatCurrency(portfolio.profit_loss, portfolio.currency || 'USD'),
+      label: 'Unrealised P/L',
+      value: formatCurrency(summary.unrealized_pnl, currency),
     },
   ];
 
@@ -168,12 +178,15 @@ export default function Portfolio({ isLoading = false }) {
         title="Current holdings"
         className="table-panel--holdings"
         status={{ label: `${holdings.length} assets`, tone: 'info' }}
-        rows={rows.length ? rows : [{ asset: '—', name: 'No holdings yet', shares: 0, average: formatCurrency(0), sector: '—' }]}
+        rows={rows.length ? rows : [{ asset: '—', name: 'No holdings yet', shares: 0, average: formatCurrency(0), price: '—', marketValue: '—', pnl: '—', sector: '—' }]}
         columns={[
           { key: 'asset', label: 'Asset', emphasis: true },
           { key: 'name', label: 'Name' },
           { key: 'shares', label: 'Shares' },
           { key: 'average', label: 'Average cost' },
+          { key: 'price', label: 'Price' },
+          { key: 'marketValue', label: 'Market value' },
+          { key: 'pnl', label: 'Unrealised P/L' },
           { key: 'sector', label: 'Sector' },
         ]}
       />
