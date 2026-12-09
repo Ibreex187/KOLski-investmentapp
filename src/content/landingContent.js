@@ -65,7 +65,7 @@ export const featureCards = [
   },
   {
     title: 'Set price alerts',
-    description: 'Choose a price above or below the market. KOLski checks it during US trading hours and emails you when it triggers.',
+    description: 'Choose a price above or below the market. KOLski checks prices several times each trading day and emails you when one crosses your target.',
     icon: Bell,
   },
   {
