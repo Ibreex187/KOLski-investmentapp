@@ -30,13 +30,13 @@ export const previewScreens = [
     key: 'dashboard',
     label: 'Dashboard',
     src: dashboardScreenshot,
-    alt: 'KOLski dashboard for the demo account, showing total value, cash balance, triggered alerts, returns compared with SPY, and an action feed.',
+    alt: 'KOLski dashboard for the demo account, showing total value, cash, holdings value and the return compared with the S&P 500, a performance chart, allocation, holdings and price alerts.',
   },
   {
     key: 'portfolio',
     label: 'Portfolio',
     src: portfolioScreenshot,
-    alt: 'KOLski portfolio overview for the demo account, showing cash balance, total deposited and withdrawn, open holdings, and profit or loss.',
+    alt: 'KOLski portfolio page for the demo account, showing total value, market value, open holdings and unrealised profit or loss, account balances, and the current holdings table.',
   },
   {
     key: 'trade',
