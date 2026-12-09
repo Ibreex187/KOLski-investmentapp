@@ -8,19 +8,9 @@ export default function PageSkeleton({ variant = 'dashboard' }) {
 
   return (
     <section className="premium-page page-skeleton" aria-label="Loading content">
-      <div className="page-hero compact-hero skeleton-surface">
-        <div className="skeleton-stack">
-          <SkeletonLine className="skeleton-line--kicker" />
-          <SkeletonLine className="skeleton-line--title" />
-          <SkeletonLine className="skeleton-line--body" />
-        </div>
-
-        {!isSimple ? (
-          <div className="hero-badge-card skeleton-surface skeleton-badge">
-            <SkeletonLine className="skeleton-line--label" />
-            <SkeletonLine className="skeleton-line--value" />
-          </div>
-        ) : null}
+      {/* The page's one-line intro (the title is in the app shell's top bar). */}
+      <div className="skeleton-stack">
+        <SkeletonLine className="skeleton-line--body" />
       </div>
 
       {!isSimple ? (
