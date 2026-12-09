@@ -274,3 +274,32 @@
 @media (max-width: 767.98px) {
   .dash-new__aside a { display: inline-flex; align-items: center; min-height: var(--k-touch); }
 }
+
+/* Disabled ranges and the small info tooltip */
+.dash-ranges button[aria-disabled='true'] { color: #5b6a82; cursor: not-allowed; }
+.dash-ranges button[aria-disabled='true']:hover { color: #5b6a82; }
+.dash-stat__label--info { display: inline-flex; align-items: center; gap: 6px; }
+.dash-info { display: inline-flex; color: var(--k-muted); cursor: help; border-radius: 999px; }
+.dash-info:focus-visible { outline: 2px solid var(--k-link); outline-offset: 2px; }
+.dash-tip { position: relative; }
+.dash-tip:hover::after,
+.dash-tip:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 8px;
+  border: 1px solid var(--k-border-strong);
+  border-radius: 8px;
+  background: var(--k-rail);
+  color: var(--k-text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+}

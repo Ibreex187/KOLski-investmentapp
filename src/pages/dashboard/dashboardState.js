@@ -126,3 +126,25 @@ export function signedPercent(value, digits = 2) {
   const amount = Number(value) || 0;
   return `${amount < 0 ? MINUS : '+'}${Math.abs(amount).toFixed(digits)}%`;
 }
+
+// Which range buttons can be used. A range is unavailable when it reaches back before the
+// first day of history (one day of slack for snapshot times). 1Y is also unavailable when
+// it would start on the same day as both 3M and All. All is always available.
+export const RANGE_DAYS = { '1W': 7, '1M': 30, '3M': 91, '1Y': 365 };
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function rangeAvailability(performance) {
+  const series = performance?.series || [];
+  const available = { ALL: true };
+  const first = series.length ? new Date(series[0].date).getTime() : NaN;
+  const last = series.length ? new Date(series[series.length - 1].date).getTime() : NaN;
+  for (const [key, days] of Object.entries(RANGE_DAYS)) {
+    available[key] = series.length > 1 && last - days * DAY_MS >= first - DAY_MS;
+  }
+  const from = (key) => performance?.ranges?.[key]?.from;
+  if (from('3M') && from('1Y') === from('3M') && from('ALL') === from('3M')) available['1Y'] = false;
+  return available;
+}
+
+// 3M when there is enough history for it, otherwise everything there is.
+export const defaultRange = (availability) => (availability['3M'] ? '3M' : 'ALL');

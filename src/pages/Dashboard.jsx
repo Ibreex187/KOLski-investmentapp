@@ -20,13 +20,14 @@ import {
   allocationRows,
   chartRows,
   dashboardView,
+  defaultRange,
+  rangeAvailability,
   signedCurrency,
   signedPercent,
   toneOf,
 } from './dashboard/dashboardState';
 import '../styles/dashboard.css';
 
-const DEFAULT_RANGE = '3M';
 const dayMonth = (value) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const fullDate = (value) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const shares = (value) => formatNumber(value, { maximumFractionDigits: 4 });
@@ -56,14 +57,28 @@ function DemoNotice({ compact }) {
   );
 }
 
-function RangeButtons({ range, onChange }) {
+const NO_HISTORY = 'Not enough history yet';
+
+function RangeButtons({ range, onChange, availability }) {
   return (
     <div className="dash-ranges" role="group" aria-label="Time range">
-      {RANGE_KEYS.map((key) => (
-        <button key={key} type="button" aria-pressed={range === key} onClick={() => onChange(key)}>
-          {RANGE_LABELS[key]}
-        </button>
-      ))}
+      {RANGE_KEYS.map((key) => {
+        const disabled = !availability[key];
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={range === key}
+            aria-disabled={disabled || undefined}
+            className={disabled ? 'dash-tip' : undefined}
+            data-tip={disabled ? NO_HISTORY : undefined}
+            onClick={() => { if (!disabled) onChange(key); }}
+          >
+            {RANGE_LABELS[key]}
+            {disabled && <span className="visually-hidden">, {NO_HISTORY.toLowerCase()}</span>}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -87,6 +102,8 @@ function StaleBenchmark({ benchmark }) {
   return <p className="dash-muted dash-small">S&amp;P 500 data as of {fullDate(benchmark.as_of)}</p>;
 }
 
+const TWR_NOTE = 'Time-weighted return: excludes the effect of deposits and withdrawals.';
+
 function SummaryCards({ summary, figures, range }) {
   const total = Number(summary.total_value) || 0;
   const cash = Number(summary.cash_balance) || 0;
@@ -104,13 +121,20 @@ function SummaryCards({ summary, figures, range }) {
         <span className="dash-stat__value">{formatCurrency(cash)}</span>
         <span className="dash-stat__note">{total > 0 ? ((cash / total) * 100).toFixed(1) : '0.0'}% of portfolio</span>
       </section>
-      <section className="dash-card dash-stat" aria-label="Invested">
-        <span className="dash-stat__label">Invested</span>
+      <section className="dash-card dash-stat" aria-label="Holdings value">
+        <span className="dash-stat__label">Holdings value</span>
         <span className="dash-stat__value">{formatCurrency(summary.market_value)}</span>
-        <Figure value={summary.unrealized_pnl}>{signedCurrency(summary.unrealized_pnl)} unrealised</Figure>
+        <span className="dash-stat__note">
+          Cost {formatCurrency(summary.invested)} · <Figure value={summary.unrealized_pnl}>{signedCurrency(summary.unrealized_pnl)} unrealised</Figure>
+        </span>
       </section>
       <section className="dash-card dash-stat" aria-label="Return">
-        <span className="dash-stat__label">{sinceText(figures, range, 'Return since')}</span>
+        <span className="dash-stat__label dash-stat__label--info">
+          {sinceText(figures, range, 'Return since')}
+          <span className="dash-info dash-tip" tabIndex={0} role="img" aria-label={TWR_NOTE} data-tip={TWR_NOTE}>
+            <Info size={14} aria-hidden="true" />
+          </span>
+        </span>
         <span className={`dash-stat__value dash-figure--${figures.hasPortfolio ? toneOf(figures.portfolio) : 'flat'}`}>
           {figures.hasPortfolio ? signedPercent(figures.portfolio, 1) : '—'}
         </span>
@@ -150,7 +174,7 @@ function PhoneSummary({ summary, figures, range }) {
   );
 }
 
-function PerformanceCard({ performance, range, onRange, figures, isPhone }) {
+function PerformanceCard({ performance, range, onRange, availability, figures, isPhone }) {
   const rows = useMemo(() => chartRows(performance, range), [performance, range]);
   const portfolioText = figures.hasPortfolio ? signedPercent(figures.portfolio, 1) : '—';
   const benchmarkText = figures.hasBenchmark ? signedPercent(figures.benchmark, 1) : '—';
@@ -161,7 +185,7 @@ function PerformanceCard({ performance, range, onRange, figures, isPhone }) {
     <section className="dash-card dash-performance" aria-labelledby="dash-performance-title">
       <div className="dash-card__head">
         <h2 id="dash-performance-title">Performance</h2>
-        <RangeButtons range={range} onChange={onRange} />
+        <RangeButtons range={range} onChange={onRange} availability={availability} />
       </div>
       <div className="dash-legend">
         <span><span className="dash-legend__line" />{isPhone ? 'You' : `Your portfolio ${portfolioText}`}</span>
@@ -354,10 +378,11 @@ function ActivityCard({ transactions }) {
 }
 
 function PopulatedView({ dashboard, isDemo, isPhone }) {
-  const [range, setRange] = useState(DEFAULT_RANGE);
   const summary = dashboard.summary || {};
   const holdings = dashboard.holdings || [];
   const performance = dashboard.performance || {};
+  const availability = rangeAvailability(performance);
+  const [range, setRange] = useState(() => defaultRange(availability));
   const figures = rangeFigures(performance, range);
 
   if (isPhone) {
@@ -365,7 +390,7 @@ function PopulatedView({ dashboard, isDemo, isPhone }) {
       <div className="dash dash--phone">
         {isDemo && <DemoNotice compact />}
         <PhoneSummary summary={summary} figures={figures} range={range} />
-        <PerformanceCard performance={performance} range={range} onRange={setRange} figures={figures} isPhone />
+        <PerformanceCard performance={performance} range={range} onRange={setRange} availability={availability} figures={figures} isPhone />
         <PhoneHoldings holdings={holdings} />
         <AlertsCard alerts={dashboard.alerts?.recent} />
         <ActivityCard transactions={dashboard.recent_transactions} />
@@ -378,7 +403,7 @@ function PopulatedView({ dashboard, isDemo, isPhone }) {
       {isDemo && <DemoNotice />}
       <SummaryCards summary={summary} figures={figures} range={range} />
       <div className="dash-row dash-row--chart">
-        <PerformanceCard performance={performance} range={range} onRange={setRange} figures={figures} />
+        <PerformanceCard performance={performance} range={range} onRange={setRange} availability={availability} figures={figures} />
         <AllocationCard summary={summary} holdings={holdings} />
       </div>
       <div className="dash-row dash-row--lists">

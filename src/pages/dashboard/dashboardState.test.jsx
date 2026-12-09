@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import NewUserView from './NewUserView';
 import {
   CASH_COLOUR,
+  defaultRange,
+  rangeAvailability,
   allocationRows,
   chartRows,
   dashboardView,
@@ -102,5 +104,36 @@ describe('figures', () => {
     expect(signedCurrency(-64.36)).toBe('−$64.36');
     expect(signedCurrency(48.2)).toBe('+$48.20');
     expect(signedPercent(-7.2, 1)).toBe('−7.2%');
+  });
+});
+
+describe('rangeAvailability', () => {
+  const series = (days) => Array.from({ length: days + 1 }, (_, i) => ({ date: new Date(Date.UTC(2026, 9, 25) + i * 86400000).toISOString(), index: 1 }));
+
+  it('disables ranges longer than the history and keeps All', () => {
+    const available = rangeAvailability({ series: series(45) });
+    expect(available).toEqual({ ALL: true, '1W': true, '1M': true, '3M': false, '1Y': false });
+    expect(defaultRange(available)).toBe('ALL');
+  });
+
+  it('enables 3M once there are three months of history', () => {
+    const available = rangeAvailability({ series: series(120) });
+    expect(available['3M']).toBe(true);
+    expect(available['1Y']).toBe(false);
+    expect(defaultRange(available)).toBe('3M');
+  });
+
+  it('disables 1Y when it would start on the same day as 3M and All', () => {
+    const from = '2025-12-01T00:00:00.000Z';
+    const available = rangeAvailability({
+      series: series(400),
+      ranges: { '3M': { from }, '1Y': { from }, ALL: { from } },
+    });
+    expect(available['1Y']).toBe(false);
+    expect(available.ALL).toBe(true);
+  });
+
+  it('leaves only All with no history', () => {
+    expect(rangeAvailability({ series: [] })).toEqual({ ALL: true, '1W': false, '1M': false, '3M': false, '1Y': false });
   });
 });
