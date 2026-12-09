@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KOLski dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B1220}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+.nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:#C7D2E3;text-decoration:none;font-size:14px}
+.nav a:hover{background:#152036;color:#fff}
+.nav svg{flex-shrink:0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:12px 16px;border-bottom:1px solid #1F2B40}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height:1100px;display:flex;flex-wrap:wrap;background:#0B1220;color:#E6EDF7;font-family:Inter,system-ui,sans-serif">
+
+<nav class="nav" aria-label="Main" style="flex:0 0 240px;box-sizing:border-box;padding:20px 14px;border-right:1px solid #1F2B40;display:flex;flex-direction:column;gap:4px;background:#0E1626">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 20px">
+<div style="width:32px;height:32px;border-radius:8px;background:#2563EB;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+<span style="font-size:18px;font-weight:700;letter-spacing:-0.01em">KOLski</span>
+</div>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:8px 10px 4px">Overview</span>
+<a href="#" aria-current="page" style="background:#1A2740;color:#fff;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/></svg>Portfolio</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Trading</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Trade</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Watchlist</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l5-5 4 3 9-9"/></svg>Market</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Money</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Deposits</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M4 4h16"/></svg>Withdrawals</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Activity</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Price alerts<span style="margin-left:auto;font-size:12px;color:#9AA8BD">1</span></a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Notifications<span style="margin-left:auto;font-size:12px;font-weight:600;color:#0B1220;background:#7DD3FC;border-radius:999px;padding:1px 7px">2</span></a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Account</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1"/><rect x="17" y="8" width="5" height="10" rx="1"/><path d="M6 18h8"/></svg>Sessions</a>
+
+<a href="#" style="margin-top:20px;border-top:1px solid #1F2B40;border-radius:0;padding-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</a>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:24px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1200px">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.01em;flex:1 1 auto">Dashboard</h1>
+<label style="display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #1F2B40;border-radius:10px;background:#111A2B;flex:0 1 300px;color:#9AA8BD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Search stocks</span><input type="search" placeholder="Search stocks, e.g. AAPL" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#E6EDF7;font:inherit;font-size:14px"></label>
+<button type="button" style="height:44px;padding:0 14px;border-radius:10px;border:1px solid #1F2B40;background:#111A2B;color:#E6EDF7;font:inherit;font-size:14px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:999px;background:#1E3A5F;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">D</span>Demo account</button>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;border-radius:10px;background:#0F2236;border:1px solid #1E3A5F;font-size:14px;color:#C7D2E3">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+<span style="flex:1 1 300px"><strong style="color:#fff;font-weight:600">Demo account.</strong> A shared sample portfolio that resets daily. Other visitors can see your trades.</span>
+<a href="#" style="font-weight:600;text-decoration:none">Create your own account →</a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<div style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#9AA8BD">Total value</span><span style="font-size:26px;font-weight:600;font-variant-numeric:tabular-nums">$12,137.73</span><span style="font-size:13px;color:#34D399;font-variant-numeric:tabular-nums">+$48.20 (+0.40%) today</span></div>
+<div style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#9AA8BD">Cash</span><span style="font-size:26px;font-weight:600;font-variant-numeric:tabular-nums">$6,405.99</span><span style="font-size:13px;color:#9AA8BD">52.8% of portfolio</span></div>
+<div style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#9AA8BD">Invested</span><span style="font-size:26px;font-weight:600;font-variant-numeric:tabular-nums">$5,731.74</span><span style="font-size:13px;color:#34D399;font-variant-numeric:tabular-nums">+$584.44 unrealised</span></div>
+<div style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#9AA8BD">Return since 1 Sep</span><span style="font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;color:#34D399">+6.4%</span><span style="font-size:13px;color:#9AA8BD;font-variant-numeric:tabular-nums">S&amp;P 500: +4.1%</span></div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<section style="flex:2 1 520px;min-width:0;background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600;flex:1 1 auto">Performance</h2>
+<div role="group" aria-label="Time range" style="display:flex;gap:4px;background:#0B1220;border-radius:8px;padding:3px">
+<button type="button" style="border:none;background:transparent;color:#9AA8BD;font:inherit;font-size:13px;padding:6px 10px;border-radius:6px">1W</button>
+<button type="button" style="border:none;background:transparent;color:#9AA8BD;font:inherit;font-size:13px;padding:6px 10px;border-radius:6px">1M</button>
+<button type="button" aria-pressed="true" style="border:none;background:#1A2740;color:#fff;font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px">3M</button>
+<button type="button" style="border:none;background:transparent;color:#9AA8BD;font:inherit;font-size:13px;padding:6px 10px;border-radius:6px">1Y</button>
+<button type="button" style="border:none;background:transparent;color:#9AA8BD;font:inherit;font-size:13px;padding:6px 10px;border-radius:6px">All</button>
+</div>
+</div>
+<div style="display:flex;gap:20px;font-size:13px;color:#C7D2E3">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:3px;border-radius:2px;background:#60A5FA"></span>Your portfolio +6.4%</span>
+<span style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:0;border-top:2px dashed #94A3B8"></span>S&amp;P 500 (SPY) +4.1%</span>
+</div>
+<svg viewBox="0 0 640 220" style="width:100%;height:auto;display:block" role="img" aria-label="Line chart: portfolio return rose to 6.4% and the S&amp;P 500 to 4.1% between 1 September and 9 December">
+<g stroke="#1F2B40" stroke-width="1"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="62.5" x2="600" y2="62.5"/><line x1="0" y1="105" x2="600" y2="105"/><line x1="0" y1="147.5" x2="600" y2="147.5"/><line x1="0" y1="190" x2="600" y2="190"/></g>
+<g fill="#8B9AB2" font-size="11" font-family="Inter,sans-serif"><text x="608" y="24">8%</text><text x="608" y="66">6%</text><text x="608" y="109">4%</text><text x="608" y="151">2%</text><text x="608" y="194">0%</text></g>
+<polygon fill="#60A5FA" fill-opacity="0.08" points="0,190 50,173 100,179.4 150,156 200,143.3 250,149.6 300,126.3 350,113.5 400,124.1 450,96.5 500,79.5 550,64.6 600,54 600,190"/>
+<polyline fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4" points="0,190 50,181.5 100,175.1 150,168.8 200,158.1 250,162.4 300,147.5 350,139 400,134.8 450,126.3 500,117.8 550,109.3 600,102.9"/>
+<polyline fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round" points="0,190 50,173 100,179.4 150,156 200,143.3 250,149.6 300,126.3 350,113.5 400,124.1 450,96.5 500,79.5 550,64.6 600,54"/>
+<circle cx="600" cy="54" r="4" fill="#60A5FA"/>
+<g fill="#8B9AB2" font-size="11" font-family="Inter,sans-serif"><text x="0" y="212">1 Sep</text><text x="185" y="212">1 Oct</text><text x="380" y="212">1 Nov</text><text x="560" y="212">9 Dec</text></g>
+</svg>
+</section>
+
+<section style="flex:1 1 280px;min-width:0;background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Allocation</h2>
+<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px">
+<span style="width:52.8%;background:#475569"></span><span style="width:13.8%;background:#60A5FA"></span><span style="width:11.6%;background:#3B82F6"></span><span style="width:9.8%;background:#2DD4BF"></span><span style="width:6.9%;background:#F59E0B"></span><span style="width:5%;background:#A78BFA"></span>
+</div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;font-variant-numeric:tabular-nums">
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#475569"></span><span style="flex:1">Cash</span><span style="color:#9AA8BD">$6,405.99</span><span style="width:52px;text-align:right">52.8%</span></li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#60A5FA"></span><span style="flex:1">MSFT</span><span style="color:#9AA8BD">$1,680.00</span><span style="width:52px;text-align:right">13.8%</span></li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#3B82F6"></span><span style="flex:1">AAPL</span><span style="color:#9AA8BD">$1,412.40</span><span style="width:52px;text-align:right">11.6%</span></li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#2DD4BF"></span><span style="flex:1">JPM</span><span style="color:#9AA8BD">$1,195.20</span><span style="width:52px;text-align:right">9.8%</span></li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#F59E0B"></span><span style="flex:1">TSLA</span><span style="color:#9AA8BD">$831.84</span><span style="width:52px;text-align:right">6.9%</span></li>
+<li style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:3px;background:#A78BFA"></span><span style="flex:1">JNJ</span><span style="color:#9AA8BD">$612.30</span><span style="width:52px;text-align:right">5.0%</span></li>
+</ul>
+</section>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section style="flex:2 1 560px;min-width:0;background:#111A2B;border:1px solid #1F2B40;border-radius:12px;overflow:hidden">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Holdings</h2><a href="#" style="font-size:14px;text-decoration:none">View portfolio →</a></div>
+<div style="overflow-x:auto">
+<table class="t" style="min-width:640px">
+<thead><tr>
+<th scope="col" style="width:22%;text-align:left;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Stock</th>
+<th scope="col" style="width:9%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Shares</th>
+<th scope="col" style="width:13%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Avg cost</th>
+<th scope="col" style="width:13%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Price</th>
+<th scope="col" style="width:15%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Value</th>
+<th scope="col" style="width:18%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Unrealised P/L</th>
+<th scope="col" style="width:10%;text-align:right;font-size:12px;font-weight:500;color:#9AA8BD;background:#0E1626">Weight</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align:left;font-weight:500"><div style="display:flex;flex-direction:column"><span style="font-weight:600">MSFT</span><span style="font-size:12px;color:#9AA8BD">Microsoft</span></div></th><td style="text-align:right">4</td><td style="text-align:right">$381.00</td><td style="text-align:right">$420.00</td><td style="text-align:right">$1,680.00</td><td style="text-align:right;color:#34D399">+$156.00 (+10.2%)</td><td style="text-align:right">13.8%</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:500"><div style="display:flex;flex-direction:column"><span style="font-weight:600">AAPL</span><span style="font-size:12px;color:#9AA8BD">Apple</span></div></th><td style="text-align:right">6</td><td style="text-align:right">$198.50</td><td style="text-align:right">$235.40</td><td style="text-align:right">$1,412.40</td><td style="text-align:right;color:#34D399">+$221.40 (+18.6%)</td><td style="text-align:right">11.6%</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:500"><div style="display:flex;flex-direction:column"><span style="font-weight:600">JPM</span><span style="font-size:12px;color:#9AA8BD">JPMorgan Chase</span></div></th><td style="text-align:right">5</td><td style="text-align:right">$212.30</td><td style="text-align:right">$239.04</td><td style="text-align:right">$1,195.20</td><td style="text-align:right;color:#34D399">+$133.70 (+12.6%)</td><td style="text-align:right">9.8%</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:500"><div style="display:flex;flex-direction:column"><span style="font-weight:600">TSLA</span><span style="font-size:12px;color:#9AA8BD">Tesla</span></div></th><td style="text-align:right">2</td><td style="text-align:right">$448.10</td><td style="text-align:right">$415.92</td><td style="text-align:right">$831.84</td><td style="text-align:right;color:#F87171">−$64.36 (−7.2%)</td><td style="text-align:right">6.9%</td></tr>
+<tr><th scope="row" style="text-align:left;font-weight:500"><div style="display:flex;flex-direction:column"><span style="font-weight:600">JNJ</span><span style="font-size:12px;color:#9AA8BD">Johnson &amp; Johnson</span></div></th><td style="text-align:right">3</td><td style="text-align:right">$158.20</td><td style="text-align:right">$204.10</td><td style="text-align:right">$612.30</td><td style="text-align:right;color:#34D399">+$137.70 (+29.0%)</td><td style="text-align:right">5.0%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Price alerts</h2><a href="#" style="font-size:14px;text-decoration:none">Manage →</a></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums"><span style="font-weight:600;width:48px">AAPL</span><span style="flex:1;color:#C7D2E3">Above $500.00</span><span style="font-size:12px;padding:3px 8px;border-radius:999px;background:#0F2A3F;color:#7DD3FC">Active</span></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums"><span style="font-weight:600;width:48px">MSFT</span><span style="flex:1;color:#C7D2E3">Above $380.00</span><span style="font-size:12px;padding:3px 8px;border-radius:999px;background:#3A2A10;color:#FCD34D">Triggered 28 Nov</span></div>
+<span style="font-size:12px;color:#9AA8BD">Checked several times each trading day.</span>
+</section>
+
+<section style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600;flex:1">Recent activity</h2><a href="#" style="font-size:14px;text-decoration:none">History →</a></div>
+<div style="display:flex;gap:10px;font-size:14px;font-variant-numeric:tabular-nums"><span style="flex:1">Bought 2 TSLA</span><span style="color:#9AA8BD">$896.20</span></div>
+<div style="display:flex;gap:10px;font-size:14px;font-variant-numeric:tabular-nums"><span style="flex:1">Bought 4 MSFT</span><span style="color:#9AA8BD">$1,524.00</span></div>
+<div style="display:flex;gap:10px;font-size:14px;font-variant-numeric:tabular-nums"><span style="flex:1">Deposit approved</span><span style="color:#34D399">+$5,000.00</span></div>
+</section>
+</div>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

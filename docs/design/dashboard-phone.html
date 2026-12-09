@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KOLski dashboard on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B1220;color:#E6EDF7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+
+<header style="display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #1F2B40;background:#0E1626">
+<div style="width:30px;height:30px;border-radius:8px;background:#2563EB;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+<h1 style="margin:0;font-size:18px;font-weight:600;flex:1">Dashboard</h1>
+<button type="button" aria-label="Search stocks" style="width:44px;height:44px;border:none;border-radius:10px;background:transparent;color:#C7D2E3;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+<button type="button" aria-label="Notifications, 2 unread" style="width:44px;height:44px;border:none;border-radius:10px;background:transparent;color:#C7D2E3;display:flex;align-items:center;justify-content:center;position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span style="position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:999px;background:#7DD3FC"></span></button>
+</header>
+
+<div style="padding:12px 16px 0;display:flex;flex-direction:column;gap:12px">
+
+<div style="padding:10px 12px;border-radius:10px;background:#0F2236;border:1px solid #1E3A5F;font-size:13px;line-height:1.4;color:#C7D2E3"><strong style="color:#fff;font-weight:600">Demo account.</strong> Shared and reset daily. <a href="#" style="font-weight:600;text-decoration:none">Create your own →</a></div>
+
+<section style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;color:#9AA8BD">Total value</span>
+<span style="font-size:30px;font-weight:600;font-variant-numeric:tabular-nums">$12,137.73</span>
+<span style="font-size:13px;color:#34D399;font-variant-numeric:tabular-nums">+$48.20 (+0.40%) today</span>
+<div style="display:flex;gap:16px;margin-top:8px;padding-top:12px;border-top:1px solid #1F2B40;font-size:13px;font-variant-numeric:tabular-nums">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="color:#9AA8BD">Cash</span><span style="font-weight:600">$6,405.99</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="color:#9AA8BD">Since 1 Sep</span><span style="font-weight:600;color:#34D399">+6.4%</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="color:#9AA8BD">S&amp;P 500</span><span style="font-weight:600">+4.1%</span></div>
+</div>
+</section>
+
+<section style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#C7D2E3"><span style="font-size:15px;font-weight:600;color:#E6EDF7;flex:1">Performance · 3M</span><span style="width:12px;height:3px;background:#60A5FA;border-radius:2px"></span>You<span style="width:12px;border-top:2px dashed #94A3B8"></span>SPY</div>
+<svg viewBox="0 0 600 200" style="width:100%;height:auto;display:block" role="img" aria-label="Portfolio up 6.4% versus S&amp;P 500 up 4.1% over three months">
+<g stroke="#1F2B40"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="105" x2="600" y2="105"/><line x1="0" y1="190" x2="600" y2="190"/></g>
+<polygon fill="#60A5FA" fill-opacity="0.08" points="0,190 50,173 100,179.4 150,156 200,143.3 250,149.6 300,126.3 350,113.5 400,124.1 450,96.5 500,79.5 550,64.6 600,54 600,190"/>
+<polyline fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6" points="0,190 50,181.5 100,175.1 150,168.8 200,158.1 250,162.4 300,147.5 350,139 400,134.8 450,126.3 500,117.8 550,109.3 600,102.9"/>
+<polyline fill="none" stroke="#60A5FA" stroke-width="4" stroke-linejoin="round" points="0,190 50,173 100,179.4 150,156 200,143.3 250,149.6 300,126.3 350,113.5 400,124.1 450,96.5 500,79.5 550,64.6 600,54"/>
+</svg>
+</section>
+
+<section style="background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:6px 16px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums">
+<div style="display:flex;align-items:center;padding:8px 0"><h2 style="margin:0;font-size:15px;font-weight:600;flex:1">Holdings</h2><a href="#" style="font-size:13px;text-decoration:none">All 5 →</a></div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1F2B40"><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">MSFT</span><span style="font-size:12px;color:#9AA8BD">4 shares</span></div><div style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:14px">$1,680.00</span><span style="font-size:12px;color:#34D399">+10.2%</span></div></div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1F2B40"><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">AAPL</span><span style="font-size:12px;color:#9AA8BD">6 shares</span></div><div style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:14px">$1,412.40</span><span style="font-size:12px;color:#34D399">+18.6%</span></div></div>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #1F2B40"><div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">TSLA</span><span style="font-size:12px;color:#9AA8BD">2 shares</span></div><div style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:14px">$831.84</span><span style="font-size:12px;color:#F87171">−7.2%</span></div></div>
+</section>
+</div>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;border-top:1px solid #1F2B40;background:#0E1626;padding-bottom:8px;box-sizing:border-box">
+<a href="#" aria-current="page" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:#7DD3FC;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Home</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#9AA8BD;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/></svg>Portfolio</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#9AA8BD;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Trade</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#9AA8BD;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Watchlist</a>
+<a href="#" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:#9AA8BD;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

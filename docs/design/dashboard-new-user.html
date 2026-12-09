@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KOLski dashboard for a new user</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B1220}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+.nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:#C7D2E3;text-decoration:none;font-size:14px}
+.nav a:hover{background:#152036;color:#fff}
+.nav svg{flex-shrink:0}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:12px 16px;border-bottom:1px solid #1F2B40}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="min-height:900px;display:flex;flex-wrap:wrap;background:#0B1220;color:#E6EDF7;font-family:Inter,system-ui,sans-serif">
+
+<nav class="nav" aria-label="Main" style="flex:0 0 240px;box-sizing:border-box;padding:20px 14px;border-right:1px solid #1F2B40;display:flex;flex-direction:column;gap:4px;background:#0E1626">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 20px">
+<div style="width:32px;height:32px;border-radius:8px;background:#2563EB;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+<span style="font-size:18px;font-weight:700;letter-spacing:-0.01em">KOLski</span>
+</div>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:8px 10px 4px">Overview</span>
+<a href="#" aria-current="page" style="background:#1A2740;color:#fff;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/></svg>Portfolio</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Trading</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>Trade</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Watchlist</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l5-5 4 3 9-9"/></svg>Market</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Money</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>Deposits</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V8M6 14l6-6 6 6M4 4h16"/></svg>Withdrawals</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Activity</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Price alerts</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Notifications</a>
+
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8B9AB2;padding:14px 10px 4px">Account</span>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</a>
+<a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1"/><rect x="17" y="8" width="5" height="10" rx="1"/><path d="M6 18h8"/></svg>Sessions</a>
+
+<a href="#" style="margin-top:20px;border-top:1px solid #1F2B40;border-radius:0;padding-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</a>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:24px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1200px">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+<h1 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.01em;flex:1 1 auto">Dashboard</h1>
+<label style="display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #1F2B40;border-radius:10px;background:#111A2B;flex:0 1 300px;color:#9AA8BD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden">Search stocks</span><input type="search" placeholder="Search stocks, e.g. AAPL" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#E6EDF7;font:inherit;font-size:14px"></label>
+<button type="button" style="height:44px;padding:0 14px;border-radius:10px;border:1px solid #1F2B40;background:#111A2B;color:#E6EDF7;font:inherit;font-size:14px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:999px;background:#1E3A5F;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">A</span>Ada Okafor</button>
+</header>
+
+
+
+<section aria-labelledby="welcome" style="max-width:760px;background:#111A2B;border:1px solid #1F2B40;border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 id="welcome" style="margin:0;font-size:24px;font-weight:600;letter-spacing:-0.01em">Welcome to KOLski</h2>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#C7D2E3">Three steps to your first trade. Everything here uses virtual cash, so nothing you do costs real money.</p>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="display:flex;gap:16px;padding:18px 0;border-top:1px solid #1F2B40">
+<span style="flex-shrink:0;width:32px;height:32px;border-radius:999px;background:#0F3A2E;color:#34D399;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#9AA8BD;text-decoration:line-through">Verify your email</span><span style="font-size:13px;color:#9AA8BD">Done</span></div>
+</li>
+<li style="display:flex;gap:16px;padding:18px 0;border-top:1px solid #1F2B40">
+<span style="flex-shrink:0;width:32px;height:32px;border-radius:999px;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600">2</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Request virtual cash</span><span style="font-size:14px;line-height:1.5;color:#C7D2E3">Ask for an amount to start with. An admin approves it, the way a broker checks a deposit.</span></div><a href="#" style="align-self:flex-start;height:44px;padding:0 20px;border-radius:10px;background:#2563EB;color:#fff;font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center">Request cash</a></div>
+</li>
+<li style="display:flex;gap:16px;padding:18px 0 0;border-top:1px solid #1F2B40">
+<span style="flex-shrink:0;width:32px;height:32px;border-radius:999px;border:1px solid #2A3954;color:#9AA8BD;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;box-sizing:border-box">3</span>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600;color:#C7D2E3">Make your first trade</span><span style="font-size:14px;line-height:1.5;color:#9AA8BD">Search for a stock and buy at the live price once your cash arrives. Your dashboard fills in from then on.</span></div>
+</li>
+</ol>
+</section>
+
+<p style="margin:0;font-size:14px;color:#9AA8BD">Waiting for approval? <a href="#" style="text-decoration:none">Look around the demo account</a> or <a href="#" style="text-decoration:none">start a watchlist</a>.</p>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
