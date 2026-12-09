@@ -142,8 +142,8 @@ export default function PortfolioAnalytics() {
           value={analytics?.total_value || 0}
           prefix="$"
           decimals={2}
-          change={formatPercent(analytics?.profit_loss_percent)}
-          tone={toneFromValue(analytics?.profit_loss_percent)}
+          change={`${formatPercent(analytics?.total_return_percent)} total return`}
+          tone={toneFromValue(analytics?.total_return_percent)}
           status={{ label: 'Live portfolio', tone: 'info', live: true }}
         />
         <StatCard

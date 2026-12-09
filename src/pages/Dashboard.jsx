@@ -62,8 +62,9 @@ export default function Dashboard({ isLoading = false }) {
       value: summary.total_value || 0,
       prefix: '$',
       decimals: 2,
-      change: formatPercent(summary.profit_loss_percent),
-      tone: Number(summary.profit_loss_percent || 0) >= 0 ? 'positive' : 'warning',
+      // Total return: value minus net deposits, so adding cash is never counted as a gain.
+      change: `${formatPercent(summary.total_return_percent)} total return`,
+      tone: Number(summary.total_return_percent || 0) >= 0 ? 'positive' : 'warning',
       status: { label: 'Live value', tone: 'info', live: true },
     },
     {

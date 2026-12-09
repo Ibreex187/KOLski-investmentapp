@@ -114,7 +114,7 @@ export default function History({ isLoading = false }) {
         date: formatDate(point.date, { dateStyle: 'medium' }),
         totalValue: formatCurrency(point.total_value),
         cash: formatCurrency(point.cash_balance),
-        profitLoss: formatCurrency(point.profit_loss),
+        totalReturn: point.total_return == null ? '—' : formatCurrency(point.total_return),
       }));
   }, [performanceHistory]);
 
@@ -166,12 +166,12 @@ export default function History({ isLoading = false }) {
           <DataTable
             title="Performance history"
             className="table-panel--dense"
-            rows={performanceRows.length ? performanceRows : [{ date: '—', totalValue: formatCurrency(0), cash: formatCurrency(0), profitLoss: formatCurrency(0) }]}
+            rows={performanceRows.length ? performanceRows : [{ date: '—', totalValue: formatCurrency(0), cash: formatCurrency(0), totalReturn: '—' }]}
             columns={[
               { key: 'date', label: 'Date', emphasis: true },
               { key: 'totalValue', label: 'Total value' },
               { key: 'cash', label: 'Cash' },
-              { key: 'profitLoss', label: 'Profit/Loss', getClassName: (value) => String(value).includes('-') ? 'negative-text' : 'positive-text' },
+              { key: 'totalReturn', label: 'Total return', getClassName: (value) => (value === '—' ? '' : String(value).includes('-') ? 'negative-text' : 'positive-text') },
             ]}
           />
         </SectionPanel>
